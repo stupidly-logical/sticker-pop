@@ -830,6 +830,49 @@ void main() {
     });
   });
 
+  group('showPopSnack', () {
+    Future<void> show(WidgetTester tester, {String? actionLabel}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildPopTheme(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showPopSnack(
+                  context,
+                  'Deleted',
+                  actionLabel: actionLabel,
+                  onAction: actionLabel == null ? null : () {},
+                ),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('goes after its time', (tester) async {
+      await show(tester);
+      await tester.pump(PopMotion.snackbar - const Duration(milliseconds: 100));
+      expect(find.text('Deleted'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpAndSettle();
+      expect(find.text('Deleted'), findsNothing);
+    });
+
+    testWidgets('with an action: goes after its longer time, untapped', (tester) async {
+      await show(tester, actionLabel: 'Undo');
+      await tester.pump(PopMotion.snackbar + const Duration(milliseconds: 100));
+      expect(find.text('Undo'), findsOneWidget);
+      await tester.pump(PopMotion.snackbarWithAction - PopMotion.snackbar);
+      await tester.pumpAndSettle();
+      expect(find.text('Deleted'), findsNothing);
+    });
+  });
+
   group('Tilt guard', () {
     test('cards reject tilt beyond ±3°', () {
       expect(() => StickerCard(tiltDegrees: 4, child: const SizedBox()), throwsAssertionError);

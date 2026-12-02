@@ -2,8 +2,13 @@
 
 All four libraries share one version.
 
-## Unreleased
+## 0.1.2 (2026-12-02)
 
+- Flutter: a snackbar with an action (like "Deleted · Undo") now goes after
+  6 s, as it always has on Compose, SwiftUI and web. Since Flutter 3.35 a
+  `SnackBar` with an action stays until it is tapped unless told otherwise,
+  so in 0.1.1 it never went and covered whatever was under it, often a
+  Save button. `popSnackBar` now passes `persist: false`.
 - Docs site: the phone menu now scrolls (it used to grow past the bottom of
   the screen), closes with Escape, and stops the page behind it scrolling.
 - Added `CONTRIBUTING.md`: setup, the rules every component follows, the

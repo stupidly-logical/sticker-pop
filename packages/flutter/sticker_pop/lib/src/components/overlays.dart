@@ -219,6 +219,9 @@ SnackBar popSnackBar(String message, {String? actionLabel, VoidCallback? onActio
     backgroundColor: PopColors.ink,
     elevation: 0,
     duration: actionLabel == null ? PopMotion.snackbar : PopMotion.snackbarWithAction,
+    // Flutter keeps a snack bar with an action up until it is tapped unless
+    // told otherwise; ours goes after its time, like Compose, SwiftUI and web.
+    persist: false,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PopRadius.snackbar)),
     content: PopText(message, spec: PopTextSpecs.snackbar),
     action: actionLabel == null

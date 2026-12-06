@@ -14,9 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -34,6 +31,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopMotion
@@ -72,7 +70,7 @@ fun PopPagination(page: Int, count: Int, onChange: (Int) -> Unit, modifier: Modi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(PageGap),
         ) {
-            PopIconButton(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Previous page", { onChange(page - 1) }, enabled = page > 1)
+            PopIconButton(PopIcons.ChevronLeft, "Previous page", { onChange(page - 1) }, enabled = page > 1)
             if (wide) {
                 popPageItems(page, count).forEach { p ->
                     if (p == null) {
@@ -84,7 +82,7 @@ fun PopPagination(page: Int, count: Int, onChange: (Int) -> Unit, modifier: Modi
             } else {
                 PopText("Page $page of $count", PopTextSpecs.rowTitle, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, align = TextAlign.Center)
             }
-            PopIconButton(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Next page", { onChange(page + 1) }, enabled = page < count)
+            PopIconButton(PopIcons.ChevronRight, "Next page", { onChange(page + 1) }, enabled = page < count)
         }
     }
 }

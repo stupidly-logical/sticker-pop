@@ -105,6 +105,15 @@
     </div>
   </section>
 
+  <section><h2 class="sp-text-section-heading">Chip group</h2>
+    <div id="g-chip-group"></div>
+  </section>
+
+  <section><h2 class="sp-text-section-heading">Choice tiles</h2>
+    <div id="g-colors"></div>
+    <div id="g-icons" style="margin-top:16px"></div>
+  </section>
+
   <section><h2 class="sp-text-section-heading">Pagination</h2>
     <div id="g-pages"></div>
   </section>
@@ -307,8 +316,11 @@
 </div>
 </div>
 <script type="module">
-  import { wirePopControls, showPopSnack, showPopTour, mountPopCalendar, renderPopPin, renderPopPagination } from './src/behaviors.mjs';
+  import { wirePopControls, showPopSnack, showPopTour, mountPopCalendar, renderPopPin, renderPopPagination, renderPopIconPicker, renderPopColorPicker, renderPopChipGroup } from './src/behaviors.mjs';
   renderPopPagination(document.getElementById('g-pages'), { page: 3, count: 12 });
+  renderPopChipGroup(document.getElementById('g-chip-group'), { values: ['Food', 'Groceries', 'Transport', 'Rent', 'Bills', 'Shopping', 'Health', 'Travel', 'Pets', 'Gifts', 'Education', 'Other'], selected: 'Pets', trailing: { label: 'New', icon: 'add' } });
+  { const ip = renderPopIconPicker(document.getElementById('g-icons'), { selected: 'paw', color: 'var(--sp-color-mint)' });
+    renderPopColorPicker(document.getElementById('g-colors'), { selected: 'mint', onChange: (c) => ip.setColor(`var(--sp-color-${c})`) }); }
   mountPopCalendar(document.getElementById('g-range'), { range: true, start: new Date(2026, 10, 12), end: new Date(2026, 10, 18), today: new Date(2026, 10, 21) });
   renderPopPin(document.getElementById('g-pin'), '12');
   renderPopPin(document.getElementById('g-pin-err'), '4821', { error: true });

@@ -38,7 +38,7 @@ public struct PopBanner: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: PopSpace.md) {
-            Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(PopColors.ink).padding(.top, 2)
+            PopSymbol(icon, size: 18).foregroundStyle(PopColors.ink).padding(.top, 2)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 if let title { PopText(title, PopTextSpecs.rowTitle) }
@@ -48,7 +48,7 @@ public struct PopBanner: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if let onDismiss {
                 Button(action: onDismiss) {
-                    Image(systemName: "xmark").font(.system(size: 15, weight: .bold)).foregroundStyle(PopColors.ink)
+                    PopSymbol("xmark", size: 15).foregroundStyle(PopColors.ink)
                         .frame(width: 40, height: 40).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

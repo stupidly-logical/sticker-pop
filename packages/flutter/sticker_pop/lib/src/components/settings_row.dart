@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'selection.dart';
@@ -83,7 +84,7 @@ class PopSettingsRow extends StatelessWidget {
                       ),
                     ),
                   ],
-                  if (onTap != null) const Icon(Icons.chevron_right_rounded, size: 26, color: PopColors.ink) else const SizedBox(width: PopSpace.sm),
+                  if (onTap != null) const Icon(PopIcons.chevronRight, size: 26, color: PopColors.ink) else const SizedBox(width: PopSpace.sm),
                 ],
               ],
             ),

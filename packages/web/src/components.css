@@ -560,6 +560,25 @@ button.sp-settings-row:hover, label.sp-settings-row:hover { background: var(--sp
 .sp-pin__box.is-dot::after { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--sp-color-ink); }
 .sp-pin.is-error .sp-pin__box { background: var(--sp-color-orange); border-width: var(--sp-border-thin); }
 
+/* Chip group: renderPopChipGroup(el, { values, selected, onSelect, trailing }). */
+.sp-chip-group { position: relative; display: flex; flex-wrap: wrap; gap: var(--sp-space-sm); }
+.sp-chip-group .sp-chip { max-width: 100%; }
+.sp-chip-group .sp-chip__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-chip-group__measure { position: absolute; inset-inline-start: 0; top: 0; visibility: hidden; pointer-events: none; display: flex; gap: var(--sp-space-sm); white-space: nowrap; width: max-content; }
+
+/* Choice tiles: renderPopIconPicker / renderPopColorPicker (or renderPopChoiceTiles). */
+.sp-choice-tiles { display: flex; flex-wrap: wrap; gap: var(--sp-space-choice-gap); }
+.sp-choice-tile {
+  width: var(--sp-size-choice-tile); height: var(--sp-size-choice-tile); box-sizing: border-box; padding: 0;
+  display: grid; place-items: center; overflow: hidden; cursor: pointer; color: var(--sp-color-ink);
+  background: var(--sp-color-white); border: var(--sp-border-thin) solid var(--sp-color-ink); border-radius: var(--sp-radius-choice-tile);
+  transition: background-color var(--sp-motion-toggle) ease-out;
+}
+.sp-choice-tile--round { border-radius: 50%; }
+.sp-choice-tile[aria-checked='true'] { border-width: var(--sp-border-regular); box-shadow: var(--sp-shadow-chip) var(--sp-shadow-chip) 0 var(--sp-color-ink); }
+.sp-choice-tile .sp-icon { font-size: var(--sp-size-icon-choice); }
+.sp-choice-tile:focus-visible { outline: 3px solid var(--sp-color-ink); outline-offset: 2px; }
+
 /* Pagination: renderPopPagination(el, { page, count, onChange }). Numbers need 404; narrower shows "Page n of m". */
 .sp-pagination-host { container-type: inline-size; }
 .sp-pagination { display: flex; align-items: center; gap: var(--sp-space-xs); }

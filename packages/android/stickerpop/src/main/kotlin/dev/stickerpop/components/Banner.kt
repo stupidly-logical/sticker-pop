@@ -12,11 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircleOutline
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -28,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopSize
 import dev.stickerpop.tokens.PopSpace
@@ -54,7 +50,7 @@ fun PopBanner(
     onDismiss: (() -> Unit)? = null,
 ) {
     val fill = when (tone) { PopBannerTone.Info -> PopColors.blue; PopBannerTone.Warning -> PopColors.orange; PopBannerTone.Success -> PopColors.mint }
-    val glyph = icon ?: when (tone) { PopBannerTone.Info -> Icons.Rounded.Info; PopBannerTone.Warning -> Icons.Rounded.WarningAmber; PopBannerTone.Success -> Icons.Rounded.CheckCircleOutline }
+    val glyph = icon ?: when (tone) { PopBannerTone.Info -> PopIcons.Info; PopBannerTone.Warning -> PopIcons.Warning; PopBannerTone.Success -> PopIcons.CheckCircle }
     StickerCard(
         modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         fill = fill,
@@ -74,7 +70,7 @@ fun PopBanner(
                         .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onDismiss)
                         .semantics { contentDescription = "Dismiss" },
                     contentAlignment = Alignment.Center,
-                ) { PopIcon(Icons.Rounded.Close, 20.dp) }
+                ) { PopIcon(PopIcons.Close, 20.dp) }
             } else {
                 Spacer(Modifier.width(PopSpace.sm))
             }

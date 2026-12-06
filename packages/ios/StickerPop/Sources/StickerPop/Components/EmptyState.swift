@@ -29,8 +29,7 @@ public struct PopEmptyState: View {
 
     public var body: some View {
         VStack(spacing: 0) {
-            Image(systemName: systemImage)
-                .font(.system(size: 36, weight: .bold))
+            PopSymbol(systemImage, size: 36)
                 .foregroundStyle(PopColors.ink)
                 .frame(width: PopSize.stateTile, height: PopSize.stateTile)
                 .sticker(fill: fill, radius: PopRadius.card, shadow: PopShadow.large)

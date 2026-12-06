@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -22,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopSize
 import dev.stickerpop.tokens.PopSpace
@@ -68,7 +67,7 @@ fun PopSettingsRow(
             Row(Modifier.clearAndSetSemantics {}) { PopSwitch(checked, { onCheckedChange?.invoke(it) }, title, enabled = onCheckedChange != null) }
         } else {
             if (value != null) PopText(value, PopTextSpecs.input, color = PopColors.inkMuted, maxLines = 1, modifier = Modifier.widthIn(max = 160.dp))
-            if (onClick != null) PopIcon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, 26.dp) else Spacer(Modifier.width(PopSpace.xs))
+            if (onClick != null) PopIcon(PopIcons.ChevronRight, 26.dp) else Spacer(Modifier.width(PopSpace.xs))
         }
     }
 }

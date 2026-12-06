@@ -19,40 +19,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AccountBalance
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.IosShare
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.ui.draw.clip
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.CreditCard
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Payments
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.DocumentScanner
-import androidx.compose.material.icons.rounded.Eco
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.Keyboard
-import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.LocalCafe
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.Savings
-import androidx.compose.material.icons.rounded.ShoppingBag
-import androidx.compose.material.icons.rounded.ShoppingCart
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Work
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -67,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.stickerpop.PaperBackground
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.popContentWidth
 import dev.stickerpop.components.*
 import dev.stickerpop.format.PopFormat
@@ -101,6 +69,9 @@ private val slices = listOf(
 fun PopGallery(onOpenHome: () -> Unit = {}) {
     var segment by remember { mutableStateOf("Expense") }
     var chip by remember { mutableStateOf("Food") }
+    var pickColor by remember { mutableStateOf("mint") }
+    var pickIcon by remember { mutableStateOf<String?>("paw") }
+    var groupPick by remember { mutableStateOf("Pets") }
     var switchOn by remember { mutableStateOf(true) }
     var nav by remember { mutableIntStateOf(0) }
     val tags = remember { mutableStateListOf("Office", "Trip") }
@@ -137,7 +108,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     PopText("Sticker Pop", PopTextSpecs.welcomeTitle, Modifier.weight(1f))
-                    PopIconButton(Icons.Rounded.Home, "Open the Home sample", onOpenHome, fill = PopColors.yellow)
+                    PopIconButton(PopIcons.Home, "Open the Home sample", onOpenHome, fill = PopColors.yellow)
                 }
                 PopText("A bold, friendly design system", PopTextSpecs.body)
 
@@ -187,7 +158,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                             }
                         }
                     }
-                    PopHintCard("Goals you add show up here. Tap Add goal to start one.", icon = Icons.Rounded.Lightbulb)
+                    PopHintCard("Goals you add show up here. Tap Add goal to start one.", icon = PopIcons.Lightbulb)
                 }
 
                 Section("Buttons") {
@@ -200,10 +171,10 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         PopTextButton("Disabled", {}, enabled = false)
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(PopSpace.md), verticalArrangement = Arrangement.spacedBy(PopSpace.md)) {
-                        PopIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", {})
-                        PopIconButton(Icons.Rounded.Mic, "Voice", {}, fill = PopColors.pink)
-                        PopIconButton(Icons.Rounded.Tune, "Filters on", {}, fill = PopColors.yellow, selected = true)
-                        PopIconButton(Icons.Rounded.Close, "Close", {}, enabled = false)
+                        PopIconButton(PopIcons.ArrowBack, "Back", {})
+                        PopIconButton(PopIcons.Mic, "Voice", {}, fill = PopColors.pink)
+                        PopIconButton(PopIcons.Tune, "Filters on", {}, fill = PopColors.yellow, selected = true)
+                        PopIconButton(PopIcons.Close, "Close", {}, enabled = false)
                     }
                 }
 
@@ -214,7 +185,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         verticalArrangement = Arrangement.spacedBy(PopSpace.sm),
                     ) {
                         listOf("Food", "Travel", "Bills").forEach { PopChip(it, chip == it, { chip = it }) }
-                        PopChip("Mint", true, {}, fill = PopColors.mint, icon = Icons.Rounded.Eco)
+                        PopChip("Mint", true, {}, fill = PopColors.mint, icon = PopIcons.Eco)
                         PopChip("Disabled", false, {}, enabled = false)
                         tags.toList().forEach { t -> PopChip(t, false, {}, onRemove = { tags.remove(t) }) }
                     }
@@ -247,6 +218,19 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                     }
                 }
 
+                Section("Chip group") {
+                    PopChipGroup(
+                        listOf("Food", "Groceries", "Transport", "Rent", "Bills", "Shopping", "Health", "Travel", "Pets", "Gifts", "Education", "Other"),
+                        groupPick, { groupPick = it }, { it },
+                        trailing = { PopChip("New", false, {}, icon = dev.stickerpop.icons.PopIcons.Add) },
+                    )
+                }
+
+                Section("Choice tiles") {
+                    PopColorPicker(pickColor, { pickColor = it })
+                    PopIconPicker(pickIcon, { pickIcon = it }, color = PopColorChoice.brights.first { it.name == pickColor }.color)
+                }
+
                 Section("Pagination") {
                     PopPagination(3, 12, {})
                 }
@@ -275,9 +259,9 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
 
                 Section("Select and menu") {
                     val accounts = listOf(
-                        PopSelectOption("hdfc", "HDFC", Icons.Rounded.AccountBalance, caption = "Savings ·· 4821"),
-                        PopSelectOption("icici", "ICICI", Icons.Rounded.CreditCard, caption = "Credit card ·· 4411"),
-                        PopSelectOption("cash", "Cash", Icons.Rounded.Payments),
+                        PopSelectOption("hdfc", "HDFC", PopIcons.AccountBalance, caption = "Savings ·· 4821"),
+                        PopSelectOption("icici", "ICICI", PopIcons.CreditCard, caption = "Credit card ·· 4411"),
+                        PopSelectOption("cash", "Cash", PopIcons.Payments),
                     )
                     PopSelect(accounts, account, { account = it }, label = "Account")
                     PopSelect(accounts, null, {}, label = "Paid from", hint = "Choose an account", error = "Choose where the money came from.")
@@ -285,12 +269,12 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         PopText("Chai Point", PopTextSpecs.rowTitle, Modifier.weight(1f))
                         PopMenu(
                             listOf(
-                                PopMenuItem("Edit", Icons.Rounded.Edit) { snack.show("Edit opens here") },
-                                PopMenuItem("Duplicate", Icons.Rounded.ContentCopy) { snack.show("Duplicated") },
+                                PopMenuItem("Edit", PopIcons.Edit) { snack.show("Edit opens here") },
+                                PopMenuItem("Duplicate", PopIcons.ContentCopy) { snack.show("Duplicated") },
                                 PopMenuDivider,
-                                PopMenuItem("Delete", Icons.Rounded.Delete, destructive = true) { snack.show("Deleted", "Undo") },
+                                PopMenuItem("Delete", PopIcons.Delete, destructive = true) { snack.show("Deleted", "Undo") },
                             ),
-                        ) { toggle, _ -> PopIconButton(Icons.Rounded.MoreHoriz, "More for Chai Point", onClick = toggle) }
+                        ) { toggle, _ -> PopIconButton(PopIcons.MoreHoriz, "More for Chai Point", onClick = toggle) }
                     }
                 }
 
@@ -338,19 +322,19 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
 
                 Section("Settings rows") {
                     StickerList(rows = listOf(
-                        { PopSettingsRow("Language", icon = Icons.Rounded.Translate, value = "English", onClick = {}) },
-                        { PopSettingsRow("Daily reminder", subtitle = "At 9 pm", icon = Icons.Rounded.Notifications, checked = reminder, onCheckedChange = { reminder = it }) },
-                        { PopSettingsRow("Export data", icon = Icons.Rounded.IosShare, onClick = {}) },
-                        { PopSettingsRow("Version", icon = Icons.Rounded.Info, value = "0.1.0") },
+                        { PopSettingsRow("Language", icon = PopIcons.Translate, value = "English", onClick = {}) },
+                        { PopSettingsRow("Daily reminder", subtitle = "At 9 pm", icon = PopIcons.Notifications, checked = reminder, onCheckedChange = { reminder = it }) },
+                        { PopSettingsRow("Export data", icon = PopIcons.IosShare, onClick = {}) },
+                        { PopSettingsRow("Version", icon = PopIcons.Info, value = "0.1.0") },
                     ))
                 }
 
                 Section("Empty and error screens") {
                     StickerCard(Modifier.fillMaxWidth()) {
-                        PopEmptyState(Icons.AutoMirrored.Rounded.ReceiptLong, "No transactions yet", "Add your first one with Type it, Say it or Scan it.", actionLabel = "Add a transaction")
+                        PopEmptyState(PopIcons.ReceiptLong, "No transactions yet", "Add your first one with Type it, Say it or Scan it.", actionLabel = "Add a transaction")
                     }
                     StickerCard(Modifier.fillMaxWidth()) {
-                        PopEmptyState(Icons.Rounded.CloudOff, "Couldn't load prices", "Check your connection and try again. Your own data is safe on this phone.",
+                        PopEmptyState(PopIcons.CloudOff, "Couldn't load prices", "Check your connection and try again. Your own data is safe on this phone.",
                             fill = PopColors.orange, actionLabel = "Try again", secondaryLabel = "Not now")
                     }
                 }
@@ -387,13 +371,13 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                     val frame = RoundedCornerShape(18.dp)
                     Box(Modifier.fillMaxWidth().clip(frame).border(2.dp, PopColors.divider, frame)) {
                         PopTopBar("Insights", large = true) {
-                            PopIconButton(Icons.Rounded.CalendarMonth, "Pick month", onClick = {})
-                            PopIconButton(Icons.Rounded.Settings, "Settings", onClick = {})
+                            PopIconButton(PopIcons.CalendarMonth, "Pick month", onClick = {})
+                            PopIconButton(PopIcons.Settings, "Settings", onClick = {})
                         }
                     }
                     Box(Modifier.fillMaxWidth().clip(frame).border(2.dp, PopColors.divider, frame)) {
                         PopTopBar("Food budget", onBack = {}, statusBarPadding = false) {
-                            PopIconButton(Icons.Rounded.Edit, "Edit", onClick = {})
+                            PopIconButton(PopIcons.Edit, "Edit", onClick = {})
                         }
                     }
                     Box(Modifier.fillMaxWidth().clip(frame).border(2.dp, PopColors.divider, frame)) {
@@ -419,12 +403,12 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         StickerBadge("COMING SOON", fill = PopColors.lilac)
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(PopSpace.md)) {
-                        CategoryDot(Icons.Rounded.LocalCafe, PopColors.orange)
-                        CategoryDot(Icons.Rounded.ShoppingCart, PopColors.mint)
-                        CategoryDot(Icons.Rounded.DirectionsCar, PopColors.blue)
-                        CategoryDot(Icons.Rounded.Bolt, PopColors.lilac)
-                        CategoryDot(Icons.Rounded.ShoppingBag, PopColors.pink)
-                        CategoryDot(Icons.Rounded.MoreHoriz, PopColors.white)
+                        CategoryDot(PopIcons.LocalCafe, PopColors.orange)
+                        CategoryDot(PopIcons.ShoppingCart, PopColors.mint)
+                        CategoryDot(PopIcons.DirectionsCar, PopColors.blue)
+                        CategoryDot(PopIcons.Bolt, PopColors.lilac)
+                        CategoryDot(PopIcons.ShoppingBag, PopColors.pink)
+                        CategoryDot(PopIcons.MoreHoriz, PopColors.white)
                     }
                 }
 
@@ -435,7 +419,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                                 StickerListRow(
                                     "Chai Point", subtitle = "Today · 1:12 pm · HDFC",
                                     amount = PopFormat.formatInr(-12000, PopFormat.Sign.Always),
-                                    leading = { CategoryDot(Icons.Rounded.LocalCafe, PopColors.orange) },
+                                    leading = { CategoryDot(PopIcons.LocalCafe, PopColors.orange) },
                                     badge = { StickerBadge("UPI") }, onClick = {},
                                 )
                             },
@@ -443,7 +427,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                                 StickerListRow(
                                     "Salary", subtitle = "15 Nov 2026 · HDFC",
                                     amount = PopFormat.formatInr(12500000, PopFormat.Sign.Always),
-                                    leading = { CategoryDot(Icons.Rounded.Work, PopColors.mint) },
+                                    leading = { CategoryDot(PopIcons.Work, PopColors.mint) },
                                     selected = true, onClick = {},
                                 )
                             },
@@ -455,7 +439,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         PopText("Spent this month", PopTextSpecs.rowTitle, Modifier.weight(1f, fill = false))
                         PopTooltip("Includes UPI, card and cash payments. Transfers between your accounts are left out.") {
-                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { PopIcon(Icons.Rounded.Info, 22.dp) }
+                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { PopIcon(PopIcons.Info, 22.dp) }
                         }
                     }
                 }
@@ -506,9 +490,9 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                 Section("Quick add") {
                     PopQuickAddRow(
                         listOf(
-                            PopQuickAddTile("Type it", Icons.Rounded.Keyboard, PopColors.white, -1.5f) {},
-                            PopQuickAddTile("Say it", Icons.Rounded.Mic, PopColors.pink, 1.5f) {},
-                            PopQuickAddTile("Scan it", Icons.Rounded.DocumentScanner, PopColors.mint, -1f) {},
+                            PopQuickAddTile("Type it", PopIcons.Keyboard, PopColors.white, -1.5f) {},
+                            PopQuickAddTile("Say it", PopIcons.Mic, PopColors.pink, 1.5f) {},
+                            PopQuickAddTile("Scan it", PopIcons.DocumentScanner, PopColors.mint, -1f) {},
                         ),
                     )
                 }
@@ -517,10 +501,10 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                     StickerCard(Modifier.fillMaxWidth().popTourTarget(tour, "nav"), shadow = 0.dp, padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
                         PopNavBar(
                             listOf(
-                                PopNavItem(Icons.Rounded.Home, "Home"),
-                                PopNavItem(Icons.AutoMirrored.Rounded.ReceiptLong, "Activity"),
-                                PopNavItem(Icons.Rounded.Insights, "Insights"),
-                                PopNavItem(Icons.Rounded.Savings, "Wealth"),
+                                PopNavItem(PopIcons.Home, "Home"),
+                                PopNavItem(PopIcons.ReceiptLong, "Activity"),
+                                PopNavItem(PopIcons.Insights, "Insights"),
+                                PopNavItem(PopIcons.Savings, "Wealth"),
                             ),
                             nav, { nav = it }, {},
                         )

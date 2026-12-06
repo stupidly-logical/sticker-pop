@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'sticker_card.dart';
@@ -73,7 +74,7 @@ class _PopExpandableState extends State<PopExpandable> {
                       AnimatedRotation(
                         turns: _open ? 0.5 : 0,
                         duration: duration,
-                        child: const Icon(Icons.expand_more_rounded, size: 26, color: PopColors.ink),
+                        child: const Icon(PopIcons.expandMore, size: 26, color: PopColors.ink),
                       ),
                     ],
                   ),

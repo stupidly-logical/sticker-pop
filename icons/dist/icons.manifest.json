@@ -1,0 +1,612 @@
+{
+  "source": {
+    "repo": "google/material-design-icons",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "font": "variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf",
+    "codepoints": "variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].codepoints",
+    "license": "Apache-2.0"
+  },
+  "style": {
+    "FILL": 1,
+    "wght": 500,
+    "GRAD": 0,
+    "opsz": 24
+  },
+  "icons": [
+    {
+      "name": "account_balance",
+      "symbol": "account_balance",
+      "fill": 1
+    },
+    {
+      "name": "add",
+      "symbol": "add",
+      "fill": 1
+    },
+    {
+      "name": "add_a_photo",
+      "symbol": "add_a_photo",
+      "fill": 1
+    },
+    {
+      "name": "arrow_back",
+      "symbol": "arrow_back",
+      "fill": 1
+    },
+    {
+      "name": "backspace",
+      "symbol": "backspace",
+      "fill": 1
+    },
+    {
+      "name": "bolt",
+      "symbol": "bolt",
+      "fill": 1
+    },
+    {
+      "name": "calendar_month",
+      "symbol": "calendar_month",
+      "fill": 1
+    },
+    {
+      "name": "cancel",
+      "symbol": "cancel",
+      "fill": 1
+    },
+    {
+      "name": "check",
+      "symbol": "check",
+      "fill": 1
+    },
+    {
+      "name": "check_circle",
+      "symbol": "check_circle",
+      "fill": 1
+    },
+    {
+      "name": "chevron_left",
+      "symbol": "chevron_left",
+      "fill": 1
+    },
+    {
+      "name": "chevron_right",
+      "symbol": "chevron_right",
+      "fill": 1
+    },
+    {
+      "name": "close",
+      "symbol": "close",
+      "fill": 1
+    },
+    {
+      "name": "cloud_off",
+      "symbol": "cloud_off",
+      "fill": 1
+    },
+    {
+      "name": "content_copy",
+      "symbol": "content_copy",
+      "fill": 1
+    },
+    {
+      "name": "credit_card",
+      "symbol": "credit_card",
+      "fill": 1
+    },
+    {
+      "name": "delete",
+      "symbol": "delete",
+      "fill": 1
+    },
+    {
+      "name": "description",
+      "symbol": "description",
+      "fill": 1
+    },
+    {
+      "name": "directions_car",
+      "symbol": "directions_car",
+      "fill": 1
+    },
+    {
+      "name": "document_scanner",
+      "symbol": "document_scanner",
+      "fill": 1
+    },
+    {
+      "name": "eco",
+      "symbol": "eco",
+      "fill": 1
+    },
+    {
+      "name": "edit",
+      "symbol": "edit",
+      "fill": 1
+    },
+    {
+      "name": "error",
+      "symbol": "error",
+      "fill": 1
+    },
+    {
+      "name": "expand_less",
+      "symbol": "expand_less",
+      "fill": 1
+    },
+    {
+      "name": "expand_more",
+      "symbol": "expand_more",
+      "fill": 1
+    },
+    {
+      "name": "home",
+      "symbol": "home",
+      "fill": 1
+    },
+    {
+      "name": "info",
+      "symbol": "info",
+      "fill": 1
+    },
+    {
+      "name": "insights",
+      "symbol": "insights",
+      "fill": 1
+    },
+    {
+      "name": "ios_share",
+      "symbol": "ios_share",
+      "fill": 1
+    },
+    {
+      "name": "keyboard",
+      "symbol": "keyboard",
+      "fill": 1
+    },
+    {
+      "name": "lightbulb",
+      "symbol": "lightbulb",
+      "fill": 1
+    },
+    {
+      "name": "local_cafe",
+      "symbol": "local_cafe",
+      "fill": 1
+    },
+    {
+      "name": "menu",
+      "symbol": "menu",
+      "fill": 1
+    },
+    {
+      "name": "mic",
+      "symbol": "mic",
+      "fill": 1
+    },
+    {
+      "name": "more_horiz",
+      "symbol": "more_horiz",
+      "fill": 1
+    },
+    {
+      "name": "notifications",
+      "symbol": "notifications",
+      "fill": 1
+    },
+    {
+      "name": "payments",
+      "symbol": "payments",
+      "fill": 1
+    },
+    {
+      "name": "receipt_long",
+      "symbol": "receipt_long",
+      "fill": 1
+    },
+    {
+      "name": "remove",
+      "symbol": "remove",
+      "fill": 1
+    },
+    {
+      "name": "savings",
+      "symbol": "savings",
+      "fill": 1
+    },
+    {
+      "name": "search",
+      "symbol": "search",
+      "fill": 1
+    },
+    {
+      "name": "settings",
+      "symbol": "settings",
+      "fill": 1
+    },
+    {
+      "name": "share",
+      "symbol": "share",
+      "fill": 1
+    },
+    {
+      "name": "shopping_bag",
+      "symbol": "shopping_bag",
+      "fill": 1,
+      "label": "Shopping bag"
+    },
+    {
+      "name": "shopping_cart",
+      "symbol": "shopping_cart",
+      "fill": 1,
+      "label": "Shopping cart"
+    },
+    {
+      "name": "translate",
+      "symbol": "translate",
+      "fill": 1
+    },
+    {
+      "name": "tune",
+      "symbol": "tune",
+      "fill": 1
+    },
+    {
+      "name": "warning",
+      "symbol": "warning",
+      "fill": 1
+    },
+    {
+      "name": "work",
+      "symbol": "work",
+      "fill": 1
+    },
+    {
+      "name": "home_outline",
+      "symbol": "home",
+      "fill": 0
+    },
+    {
+      "name": "receipt_long_outline",
+      "symbol": "receipt_long",
+      "fill": 0
+    },
+    {
+      "name": "savings_outline",
+      "symbol": "savings",
+      "fill": 0
+    },
+    {
+      "name": "coffee_cup",
+      "symbol": "local_cafe",
+      "fill": 1,
+      "label": "Coffee cup"
+    },
+    {
+      "name": "car",
+      "symbol": "directions_car",
+      "fill": 1,
+      "label": "Car"
+    },
+    {
+      "name": "fuel_pump",
+      "symbol": "local_gas_station",
+      "fill": 1,
+      "label": "Fuel pump"
+    },
+    {
+      "name": "house",
+      "symbol": "home",
+      "fill": 1,
+      "label": "House"
+    },
+    {
+      "name": "lightning",
+      "symbol": "bolt",
+      "fill": 1,
+      "label": "Lightning"
+    },
+    {
+      "name": "repeat",
+      "symbol": "autorenew",
+      "fill": 1,
+      "label": "Repeat"
+    },
+    {
+      "name": "first_aid",
+      "symbol": "medical_services",
+      "fill": 1,
+      "label": "First aid"
+    },
+    {
+      "name": "film",
+      "symbol": "movie",
+      "fill": 1,
+      "label": "Film"
+    },
+    {
+      "name": "plane",
+      "symbol": "flight",
+      "fill": 1,
+      "label": "Plane"
+    },
+    {
+      "name": "graduation_cap",
+      "symbol": "school",
+      "fill": 1,
+      "label": "Graduation cap"
+    },
+    {
+      "name": "lotus",
+      "symbol": "spa",
+      "fill": 1,
+      "label": "Lotus"
+    },
+    {
+      "name": "gift",
+      "symbol": "card_giftcard",
+      "fill": 1,
+      "label": "Gift"
+    },
+    {
+      "name": "bank",
+      "symbol": "account_balance",
+      "fill": 1,
+      "label": "Bank"
+    },
+    {
+      "name": "briefcase",
+      "symbol": "work",
+      "fill": 1,
+      "label": "Briefcase"
+    },
+    {
+      "name": "laptop",
+      "symbol": "laptop_mac",
+      "fill": 1,
+      "label": "Laptop"
+    },
+    {
+      "name": "piggy_bank",
+      "symbol": "savings",
+      "fill": 1,
+      "label": "Piggy bank"
+    },
+    {
+      "name": "replay",
+      "symbol": "replay",
+      "fill": 1,
+      "label": "Replay"
+    },
+    {
+      "name": "delivery_scooter",
+      "symbol": "delivery_dining",
+      "fill": 1,
+      "label": "Delivery scooter"
+    },
+    {
+      "name": "taxi",
+      "symbol": "local_taxi",
+      "fill": 1,
+      "label": "Taxi"
+    },
+    {
+      "name": "motorbike",
+      "symbol": "two_wheeler",
+      "fill": 1,
+      "label": "Motorbike"
+    },
+    {
+      "name": "phone",
+      "symbol": "phone_android",
+      "fill": 1,
+      "label": "Phone"
+    },
+    {
+      "name": "wi_fi",
+      "symbol": "wifi",
+      "fill": 1,
+      "label": "Wi-Fi"
+    },
+    {
+      "name": "water_drop",
+      "symbol": "water_drop",
+      "fill": 1,
+      "label": "Water drop"
+    },
+    {
+      "name": "cleaning",
+      "symbol": "cleaning_services",
+      "fill": 1,
+      "label": "Cleaning"
+    },
+    {
+      "name": "tools",
+      "symbol": "handyman",
+      "fill": 1,
+      "label": "Tools"
+    },
+    {
+      "name": "child",
+      "symbol": "child_care",
+      "fill": 1,
+      "label": "Child"
+    },
+    {
+      "name": "paw",
+      "symbol": "pets",
+      "fill": 1,
+      "label": "Paw"
+    },
+    {
+      "name": "dumbbell",
+      "symbol": "fitness_center",
+      "fill": 1,
+      "label": "Dumbbell"
+    },
+    {
+      "name": "cricket",
+      "symbol": "sports_cricket",
+      "fill": 1,
+      "label": "Cricket"
+    },
+    {
+      "name": "face",
+      "symbol": "face_retouching_natural",
+      "fill": 1,
+      "label": "Face"
+    },
+    {
+      "name": "hanger",
+      "symbol": "checkroom",
+      "fill": 1,
+      "label": "Hanger"
+    },
+    {
+      "name": "devices",
+      "symbol": "devices",
+      "fill": 1,
+      "label": "Devices"
+    },
+    {
+      "name": "medicine",
+      "symbol": "medication",
+      "fill": 1,
+      "label": "Medicine"
+    },
+    {
+      "name": "shield",
+      "symbol": "shield",
+      "fill": 1,
+      "label": "Shield"
+    },
+    {
+      "name": "tax_form",
+      "symbol": "request_quote",
+      "fill": 1,
+      "label": "Tax form"
+    },
+    {
+      "name": "rising_line",
+      "symbol": "trending_up",
+      "fill": 1,
+      "label": "Rising line"
+    },
+    {
+      "name": "glass",
+      "symbol": "local_bar",
+      "fill": 1,
+      "label": "Glass"
+    },
+    {
+      "name": "book",
+      "symbol": "menu_book",
+      "fill": 1,
+      "label": "Book"
+    },
+    {
+      "name": "game_controller",
+      "symbol": "sports_esports",
+      "fill": 1,
+      "label": "Game controller"
+    },
+    {
+      "name": "party",
+      "symbol": "celebration",
+      "fill": 1,
+      "label": "Party"
+    },
+    {
+      "name": "hindu_temple",
+      "symbol": "temple_hindu",
+      "fill": 1,
+      "label": "Hindu temple"
+    },
+    {
+      "name": "church",
+      "symbol": "church",
+      "fill": 1,
+      "label": "Church"
+    },
+    {
+      "name": "mosque",
+      "symbol": "mosque",
+      "fill": 1,
+      "label": "Mosque"
+    },
+    {
+      "name": "synagogue",
+      "symbol": "synagogue",
+      "fill": 1,
+      "label": "Synagogue"
+    },
+    {
+      "name": "buddhist_temple",
+      "symbol": "temple_buddhist",
+      "fill": 1,
+      "label": "Buddhist temple"
+    },
+    {
+      "name": "giving_hands",
+      "symbol": "volunteer_activism",
+      "fill": 1,
+      "label": "Giving hands"
+    },
+    {
+      "name": "dots",
+      "symbol": "more_horiz",
+      "fill": 1,
+      "label": "Dots"
+    }
+  ],
+  "picker": [
+    "coffee_cup",
+    "shopping_cart",
+    "car",
+    "fuel_pump",
+    "house",
+    "lightning",
+    "repeat",
+    "shopping_bag",
+    "first_aid",
+    "film",
+    "plane",
+    "graduation_cap",
+    "lotus",
+    "gift",
+    "bank",
+    "briefcase",
+    "laptop",
+    "piggy_bank",
+    "replay",
+    "delivery_scooter",
+    "taxi",
+    "motorbike",
+    "phone",
+    "wi_fi",
+    "water_drop",
+    "cleaning",
+    "tools",
+    "child",
+    "paw",
+    "dumbbell",
+    "cricket",
+    "face",
+    "hanger",
+    "devices",
+    "medicine",
+    "shield",
+    "tax_form",
+    "rising_line",
+    "glass",
+    "book",
+    "game_controller",
+    "party",
+    "hindu_temple",
+    "church",
+    "mosque",
+    "synagogue",
+    "buddhist_temple",
+    "giving_hands",
+    "dots"
+  ]
+}

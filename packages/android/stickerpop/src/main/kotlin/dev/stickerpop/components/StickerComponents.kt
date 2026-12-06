@@ -31,10 +31,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -61,6 +57,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.popCaps
 import dev.stickerpop.popTextStyle
 import dev.stickerpop.popTilt
@@ -287,7 +284,7 @@ fun PopChip(
                     .clickable(role = Role.Button, onClick = onRemove)
                     .semantics { contentDescription = "Remove $label" }
                     .padding(4.dp),
-            ) { PopIcon(Icons.Rounded.Close, PopSize.iconChip, tint = fg) }
+            ) { PopIcon(PopIcons.Close, PopSize.iconChip, tint = fg) }
         }
     }
 }
@@ -406,7 +403,7 @@ fun PopTextField(
 @Composable
 fun PopFormError(message: String, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        PopIcon(Icons.Rounded.ErrorOutline, 16.dp)
+        PopIcon(PopIcons.Error, 16.dp)
         PopText(message, PopTextSpecs.formError)
     }
 }
@@ -567,7 +564,7 @@ fun PopNavBar(items: List<PopNavItem>, selected: Int, onSelect: (Int) -> Unit, o
 fun PopAddButton(onClick: () -> Unit, modifier: Modifier = Modifier, label: String = "Add transaction") {
     Box(modifier.popTilt(PopTilt.addButton).semantics { contentDescription = label }) {
         StickerCard(fill = PopColors.pink, radius = PopRadius.addButton, padding = PaddingValues(13.dp), onClick = onClick) {
-            PopIcon(Icons.Rounded.Add, PopSize.iconAdd)
+            PopIcon(PopIcons.Add, PopSize.iconAdd)
         }
     }
 }

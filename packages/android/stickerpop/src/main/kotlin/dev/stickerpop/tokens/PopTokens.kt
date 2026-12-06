@@ -137,6 +137,8 @@ object PopTextSpecs {
 
 object PopSpace {
     val xs: Dp = 4.dp
+    /** Between choice tiles, both ways */
+    val choiceGap: Dp = 6.dp
     val sm: Dp = 8.dp
     val md: Dp = 12.dp
     val lg: Dp = 16.dp
@@ -169,6 +171,8 @@ object PopRadius {
     val button: Dp = 20.dp
     val addButton: Dp = 20.dp
     val tile: Dp = 18.dp
+    /** Square (icon) choice tiles; colour tiles are circles */
+    val choiceTile: Dp = 12.dp
     val pill: Dp = 19.dp
     val field: Dp = 14.dp
     val badge: Dp = 10.dp
@@ -209,6 +213,7 @@ object PopTilt {
 
 object PopSize {
     val tapTarget: Dp = 48.dp
+    val choiceTile: Dp = 48.dp
     val button: Dp = 58.dp
     val iconButton: Dp = 46.dp
     val chip: Dp = 40.dp
@@ -239,6 +244,7 @@ object PopSize {
     val menuMaxWidth: Dp = 280.dp
     val menuMaxHeight: Dp = 360.dp
     val iconNav: Dp = 22.dp
+    val iconChoice: Dp = 22.dp
     val iconChip: Dp = 16.dp
     val iconTile: Dp = 26.dp
     val iconAdd: Dp = 28.dp

@@ -140,7 +140,7 @@ void main() {
   group('PopIconButton', () {
     testWidgets('has a screen-reader label', (tester) async {
       final handle = tester.ensureSemantics();
-      await pumpPop(tester, onPaper(PopIconButton(icon: Icons.arrow_back_rounded, label: 'Back', onTap: () {})));
+      await pumpPop(tester, onPaper(PopIconButton(icon: PopIcons.arrowBack, label: 'Back', onTap: () {})));
       expect(find.bySemanticsLabel('Back'), findsOneWidget);
       handle.dispose();
     });
@@ -153,10 +153,10 @@ void main() {
       await pumpPop(tester, Scaffold(
         bottomNavigationBar: PopNavBar(
           items: const <PopNavItem>[
-            PopNavItem(icon: Icons.home_rounded, label: 'Home'),
-            PopNavItem(icon: Icons.receipt_long_rounded, label: 'Activity'),
-            PopNavItem(icon: Icons.insights_rounded, label: 'Insights'),
-            PopNavItem(icon: Icons.savings_rounded, label: 'Wealth'),
+            PopNavItem(icon: PopIcons.home, label: 'Home'),
+            PopNavItem(icon: PopIcons.receiptLong, label: 'Activity'),
+            PopNavItem(icon: PopIcons.insights, label: 'Insights'),
+            PopNavItem(icon: PopIcons.savings, label: 'Wealth'),
           ],
           selectedIndex: 0,
           onSelected: (_) {},
@@ -176,10 +176,10 @@ void main() {
       await pumpPop(tester, Scaffold(
         bottomNavigationBar: PopNavBar(
           items: const <PopNavItem>[
-            PopNavItem(icon: Icons.home_rounded, label: 'Home'),
-            PopNavItem(icon: Icons.receipt_long_rounded, label: 'Activity'),
-            PopNavItem(icon: Icons.insights_rounded, label: 'Insights'),
-            PopNavItem(icon: Icons.savings_rounded, label: 'Wealth'),
+            PopNavItem(icon: PopIcons.home, label: 'Home'),
+            PopNavItem(icon: PopIcons.receiptLong, label: 'Activity'),
+            PopNavItem(icon: PopIcons.insights, label: 'Insights'),
+            PopNavItem(icon: PopIcons.savings, label: 'Wealth'),
           ],
           selectedIndex: 0,
           onSelected: (_) {},
@@ -189,10 +189,10 @@ void main() {
       final add = tester.getRect(find.descendant(of: find.byType(PopNavBar), matching: find.byType(StickerCard)));
       // Room for the −6° tilt (about 3 each side) and the 4/4 shadow on the right.
       const clearance = 4.0;
-      for (final f in <Finder>[find.text('Activity'), find.byIcon(Icons.receipt_long_rounded)]) {
+      for (final f in <Finder>[find.text('Activity'), find.byIcon(PopIcons.receiptLong)]) {
         expect(add.left - tester.getRect(f).right, greaterThanOrEqualTo(clearance), reason: 'left neighbour');
       }
-      for (final f in <Finder>[find.text('Insights'), find.byIcon(Icons.insights_rounded)]) {
+      for (final f in <Finder>[find.text('Insights'), find.byIcon(PopIcons.insights)]) {
         expect(tester.getRect(f).left - add.right, greaterThanOrEqualTo(clearance + PopShadow.regular.dx), reason: 'right neighbour');
       }
     });
@@ -200,7 +200,7 @@ void main() {
 
   group('PopSelect', () {
     const accounts = <PopSelectOption<String>>[
-      PopSelectOption(value: 'hdfc', label: 'HDFC Savings', icon: Icons.account_balance_rounded),
+      PopSelectOption(value: 'hdfc', label: 'HDFC Savings', icon: PopIcons.accountBalance),
       PopSelectOption(value: 'icici', label: 'ICICI Credit', caption: 'Card ending 4411'),
       PopSelectOption(value: 'cash', label: 'Cash'),
     ];
@@ -231,7 +231,7 @@ void main() {
       await pumpPop(tester, onPaper(PopSelect<String>(label: 'Account', options: accounts, value: 'cash', onChanged: (_) {})));
       await tester.tap(find.byType(PopSelect<String>));
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(find.byIcon(PopIcons.check), findsOneWidget);
       expect(tester.getSemantics(find.widgetWithText(PopOptionRow, 'Cash')), isSemantics(isButton: true, isSelected: true, label: 'Cash', hasTapAction: true));
       handle.dispose();
     });
@@ -252,12 +252,12 @@ void main() {
           padding: const EdgeInsets.all(20),
           child: PopMenu(
             items: <PopMenuEntry>[
-              PopMenuItem(label: 'Edit', icon: Icons.edit_rounded, onTap: () => onPick('edit')),
-              PopMenuItem(label: 'Duplicate', icon: Icons.content_copy_rounded, onTap: () => onPick('dup')),
+              PopMenuItem(label: 'Edit', icon: PopIcons.edit, onTap: () => onPick('edit')),
+              PopMenuItem(label: 'Duplicate', icon: PopIcons.contentCopy, onTap: () => onPick('dup')),
               const PopMenuDivider(),
-              PopMenuItem(label: 'Delete', icon: Icons.delete_rounded, destructive: true, onTap: () => onPick('delete')),
+              PopMenuItem(label: 'Delete', icon: PopIcons.delete, destructive: true, onTap: () => onPick('delete')),
             ],
-            builder: (context, toggle, open) => PopIconButton(icon: Icons.more_horiz_rounded, label: 'More', onTap: toggle),
+            builder: (context, toggle, open) => PopIconButton(icon: PopIcons.moreHoriz, label: 'More', onTap: toggle),
           ),
         ),
       ),
@@ -368,7 +368,7 @@ void main() {
     testWidgets('compact app bar: back button, title, ink line once scrolled', (tester) async {
       var back = 0;
       await pumpPop(tester, Scaffold(
-        appBar: PopTopBar(title: 'Food budget', onBack: () => back++, actions: <Widget>[PopIconButton(icon: Icons.edit_rounded, label: 'Edit', onTap: () {})]),
+        appBar: PopTopBar(title: 'Food budget', onBack: () => back++, actions: <Widget>[PopIconButton(icon: PopIcons.edit, label: 'Edit', onTap: () {})]),
         body: ListView(children: <Widget>[for (var i = 0; i < 40; i++) SizedBox(height: 60, child: Text('Row $i'))]),
       ));
       expect(find.text('Food budget'), findsOneWidget);
@@ -385,7 +385,7 @@ void main() {
       await pumpPop(tester, MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
         child: Scaffold(body: Column(children: <Widget>[
-          PopTopBar.large(title: 'Spending this month', actions: <Widget>[PopIconButton(icon: Icons.settings_rounded, label: 'Settings', onTap: () {})]),
+          PopTopBar.large(title: 'Spending this month', actions: <Widget>[PopIconButton(icon: PopIcons.settings, label: 'Settings', onTap: () {})]),
         ])),
       ), size: const Size(320, 640));
       expect(tester.takeException(), isNull);
@@ -517,7 +517,7 @@ void main() {
       var on = false;
       await pumpPop(tester, onPaper(StatefulBuilder(
         builder: (context, setState) => StickerList(children: <Widget>[
-          PopSettingsRow(title: 'Language', value: 'English', icon: Icons.translate_rounded, onTap: () => opened = true),
+          PopSettingsRow(title: 'Language', value: 'English', icon: PopIcons.translate, onTap: () => opened = true),
           PopSettingsRow(title: 'Daily reminder', subtitle: 'At 9 pm', switchValue: on, onSwitch: (v) => setState(() => on = v)),
         ]),
       )));
@@ -526,7 +526,7 @@ void main() {
       await tester.pump();
       expect(opened, isTrue);
       expect(on, isTrue);
-      expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+      expect(find.byIcon(PopIcons.chevronRight), findsOneWidget);
     });
   });
 
@@ -563,15 +563,15 @@ void main() {
       await pumpPop(tester, onPaper(StatefulBuilder(
         builder: (context, setState) => PopStepper(semanticLabel: 'People', value: n, min: 1, max: 3, onChanged: (v) => setState(() => n = v)),
       )));
-      await tester.tap(find.byIcon(Icons.add_rounded));
+      await tester.tap(find.byIcon(PopIcons.add));
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.add_rounded));
+      await tester.tap(find.byIcon(PopIcons.add));
       await tester.pump();
       expect(n, 3);
-      await tester.tap(find.byIcon(Icons.remove_rounded));
-      await tester.tap(find.byIcon(Icons.remove_rounded));
+      await tester.tap(find.byIcon(PopIcons.remove));
+      await tester.tap(find.byIcon(PopIcons.remove));
       await tester.pump();
-      await tester.tap(find.byIcon(Icons.remove_rounded));
+      await tester.tap(find.byIcon(PopIcons.remove));
       await tester.pump();
       expect(n, 1);
       expect(find.text('1'), findsOneWidget);
@@ -620,7 +620,7 @@ void main() {
       await pumpPop(tester, MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
         child: Scaffold(body: SingleChildScrollView(child: PopEmptyState(
-          icon: Icons.cloud_off_rounded,
+          icon: PopIcons.cloudOff,
           title: "Couldn't load prices",
           message: 'Check your connection and try again. Your own data is safe on this phone.',
           color: PopColors.orange,
@@ -663,12 +663,12 @@ void main() {
     testWidgets('a tap shows the bubble above, in ink', (tester) async {
       await pumpPop(tester, onPaper(Center(child: PopTooltip(
         message: 'Includes UPI and card payments.',
-        child: SizedBox.square(dimension: 48, child: Icon(Icons.info_outline_rounded)),
+        child: SizedBox.square(dimension: 48, child: Icon(PopIcons.info)),
       ))));
-      await tester.tap(find.byIcon(Icons.info_outline_rounded));
+      await tester.tap(find.byIcon(PopIcons.info));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Includes UPI and card payments.'), findsOneWidget);
-      expect(tester.getRect(find.text('Includes UPI and card payments.')).bottom, lessThan(tester.getRect(find.byIcon(Icons.info_outline_rounded)).top));
+      expect(tester.getRect(find.text('Includes UPI and card payments.')).bottom, lessThan(tester.getRect(find.byIcon(PopIcons.info)).top));
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
     });
@@ -870,6 +870,103 @@ void main() {
       await tester.pump(PopMotion.snackbarWithAction - PopMotion.snackbar);
       await tester.pumpAndSettle();
       expect(find.text('Deleted'), findsNothing);
+    });
+  });
+
+  group('PopChoiceTiles', () {
+    testWidgets('colour picks show a tick; the icon tile fills with the chosen colour', (tester) async {
+      var color = 'mint';
+      String? icon = 'paw';
+      await pumpPop(tester, onPaper(StatefulBuilder(
+        builder: (context, setState) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            PopColorPicker(selected: color, onChanged: (c) => setState(() => color = c)),
+            PopIconPicker(
+              selected: icon,
+              icons: const <String>['coffee_cup', 'paw', 'dots'],
+              color: PopColorChoice.brights.firstWhere((c) => c.name == color).color,
+              onChanged: (i) => setState(() => icon = i),
+            ),
+          ],
+        ),
+      )));
+      expect(find.byIcon(PopIcons.check), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Lilac'));
+      await tester.pumpAndSettle();
+      expect(color, 'lilac');
+      await tester.tap(find.bySemanticsLabel('Coffee cup'));
+      await tester.pumpAndSettle();
+      expect(icon, 'coffee_cup');
+      final tile = tester.widget<AnimatedContainer>(find.ancestor(of: find.byIcon(PopIcons.coffeeCup), matching: find.byType(AnimatedContainer)));
+      expect((tile.decoration! as BoxDecoration).color, PopColors.lilac);
+      expect(tester.getSemantics(find.bySemanticsLabel('Coffee cup')), isSemantics(isSelected: true, isButton: true));
+      expect(tester.getSize(find.ancestor(of: find.byIcon(PopIcons.paw), matching: find.byType(AnimatedContainer))), const Size(48, 48));
+    });
+  });
+
+  group('PopChipGroup', () {
+    const names = <String>['Food', 'Groceries', 'Transport', 'Rent', 'Bills', 'Shopping', 'Health', 'Travel', 'Pets', 'Gifts', 'Education', 'Other'];
+
+    test('popFoldChips: everything that fits shows without More; the picked chip takes the last place', () {
+      final all = popFoldChips(widths: const <double>[60, 60, 60], moreWidth: (_) => 90, maxWidth: 320);
+      expect(all.hidden, 0);
+      expect(all.shown, <int>[0, 1, 2]);
+      final widths = List<double>.filled(12, 70);
+      final fold = popFoldChips(widths: widths, moreWidth: (_) => 100, maxWidth: 320, selectedIndex: 10);
+      // 320 wide: 4 chips of 70 per row (70*4 + 8*3 = 304); the second row holds 2 and More (100).
+      expect(fold.shown, <int>[0, 1, 2, 3, 4, 10]);
+      expect(fold.hidden, 6);
+      final capped = popFoldChips(widths: List<double>.filled(20, 20), moreWidth: (_) => 40, maxWidth: 400);
+      expect(capped.shown.length, 8, reason: 'eight at most');
+    });
+
+    testWidgets('the measured width matches the real chip at 100% and 200% text', (tester) async {
+      for (final scale in <double>[1, 2]) {
+        for (final label in <String>['Food', 'Groceries', 'More (12)']) {
+          await pumpPop(tester, MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: Center(child: PopChip(label: label, selected: false, icon: label.startsWith('More') ? PopIcons.expandMore : null, onTap: () {})),
+          ));
+          final real = tester.getSize(find.byType(PopChip)).width;
+          final measured = popChipWidth(label, hasIcon: label.startsWith('More'), textScaler: TextScaler.linear(scale));
+          expect(measured, inInclusiveRange(real, real + 1), reason: '$label at $scale×');
+        }
+      }
+    });
+
+    testWidgets('folds to two rows with More (N), keeps the pick visible, opens and closes', (tester) async {
+      var picked = 'Education';
+      await pumpPop(tester, onPaper(StatefulBuilder(
+        builder: (context, setState) => PopChipGroup<String>(
+          values: names,
+          selected: picked,
+          labelOf: (v) => v,
+          onSelected: (v) => setState(() => picked = v),
+          trailing: PopChip(label: 'New', selected: false, icon: PopIcons.add, onTap: () {}),
+        ),
+      )), size: const Size(360, 700));
+      final more = find.byKey(const ValueKey<String>('pop-chip-group-more'));
+      expect(more, findsOneWidget);
+      bool showing(String label) => find.byWidgetPredicate((w) => w is PopChip && w.label == label).evaluate().isNotEmpty;
+      expect(showing('Education'), isTrue, reason: 'the picked chip is always visible');
+      expect(showing('New'), isFalse);
+      final shown = find.byType(PopChip).evaluate().length - 1;
+      final hidden = int.parse(RegExp(r'\d+').firstMatch(tester.widget<PopChip>(more).label)!.group(0)!);
+      expect(shown + hidden, names.length);
+      expect(shown, lessThanOrEqualTo(8));
+      final tops = find.byType(PopChip).evaluate().map((e) => tester.getTopLeft(find.byWidget(e.widget)).dy).toSet();
+      expect(tops.length, lessThanOrEqualTo(2), reason: 'two rows');
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      for (final n in names) {
+        expect(showing(n), isTrue);
+      }
+      expect(showing('New'), isTrue);
+      await tester.tap(find.byKey(const ValueKey<String>('pop-chip-group-fewer')));
+      await tester.pumpAndSettle();
+      expect(more, findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 

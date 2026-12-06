@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopMotion
@@ -69,7 +68,7 @@ fun PopExpandable(
                 PopText(title, PopTextSpecs.rowTitle)
                 if (subtitle != null) PopText(subtitle, PopTextSpecs.caption)
             }
-            PopIcon(Icons.Rounded.ExpandMore, 26.dp, Modifier.rotate(turn))
+            PopIcon(PopIcons.ExpandMore, 26.dp, Modifier.rotate(turn))
         }
         AnimatedVisibility(open, enter = expandVertically(tween(PopMotion.sheetMillis)), exit = shrinkVertically(tween(PopMotion.sheetMillis))) {
             Column {

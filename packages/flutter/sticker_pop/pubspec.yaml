@@ -1,6 +1,6 @@
 name: sticker_pop
 description: Sticker Pop, a bold sticker-style design system for Flutter. Tokens, theme and components.
-version: 0.1.2
+version: 0.2.0
 homepage: https://stupidly-logical.github.io/sticker-pop/
 repository: https://github.com/stupidly-logical/sticker-pop/tree/main/packages/flutter/sticker_pop
 issue_tracker: https://github.com/stupidly-logical/sticker-pop/issues
@@ -30,3 +30,10 @@ flutter:
     - family: BricolageGrotesque
       fonts:
         - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+    # Sticker Pop icons: Material Symbols Rounded, Apache-2.0 (tools/build_icons.py).
+    - family: StickerPopIcons
+      fonts:
+        - asset: assets/fonts/StickerPopIcons.ttf
+    - family: StickerPopIconsOutline
+      fonts:
+        - asset: assets/fonts/StickerPopIconsOutline.ttf

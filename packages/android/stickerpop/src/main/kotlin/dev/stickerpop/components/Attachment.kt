@@ -15,10 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddAPhoto
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Description
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopRadius
@@ -54,7 +51,7 @@ fun PopAttachmentTile(
     modifier: Modifier = Modifier,
     label: String = "Add a receipt",
     caption: String = "Photo or PDF",
-    icon: ImageVector = Icons.Rounded.AddAPhoto,
+    icon: ImageVector = PopIcons.AddAPhoto,
     fileName: String? = null,
     fileSize: String? = null,
     onRemove: (() -> Unit)? = null,
@@ -96,7 +93,7 @@ fun PopAttachmentTile(
         padding = PaddingValues(start = PopSpace.md, top = PopSpace.md, bottom = PopSpace.md, end = PopSpace.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Start) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(PopRadius.badge)).background(PopColors.paper), contentAlignment = Alignment.Center) {
-                if (preview != null) preview() else PopIcon(Icons.Rounded.Description, PopSize.iconTile)
+                if (preview != null) preview() else PopIcon(PopIcons.Description, PopSize.iconTile)
             }
             Spacer(Modifier.width(PopSpace.md))
             Column(Modifier.weight(1f)) {
@@ -107,7 +104,7 @@ fun PopAttachmentTile(
                 Box(
                     Modifier.size(44.dp).clearAndSetSemantics { contentDescription = "Remove $fileName"; role = Role.Button }.clickable(onClick = onRemove),
                     contentAlignment = Alignment.Center,
-                ) { PopIcon(Icons.Rounded.Close, 20.dp) }
+                ) { PopIcon(PopIcons.Close, 20.dp) }
             }
         }
     }

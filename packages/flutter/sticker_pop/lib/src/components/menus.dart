@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'badges_and_lists.dart';
@@ -118,7 +119,7 @@ class _PopSelectState<T> extends State<PopSelect<T>> {
                   ),
           ),
           const SizedBox(width: PopSpace.sm),
-          Icon(Icons.expand_more_rounded, size: PopSize.iconNav, color: enabled ? PopColors.ink : PopColors.inkMuted),
+          Icon(PopIcons.expandMore, size: PopSize.iconNav, color: enabled ? PopColors.ink : PopColors.inkMuted),
         ],
       ),
     );
@@ -244,7 +245,7 @@ class PopOptionRow extends StatelessWidget {
                 ),
                 if (selected) ...<Widget>[
                   const SizedBox(width: PopSpace.sm),
-                  const Icon(Icons.check_rounded, size: PopSize.iconNav, color: PopColors.ink),
+                  const Icon(PopIcons.check, size: PopSize.iconNav, color: PopColors.ink),
                 ],
               ],
             ),

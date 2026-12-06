@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'sticker_card.dart';
@@ -157,7 +158,7 @@ class PopFormError extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 1),
             child: Icon(
-              Icons.error_outline_rounded,
+              PopIcons.error,
               size: 16,
               color: PopColors.ink,
             ),
@@ -296,7 +297,7 @@ class PopFieldRow extends StatelessWidget {
           Expanded(child: child),
           if (showChevron)
             const Icon(
-              Icons.chevron_right_rounded,
+              PopIcons.chevronRight,
               size: PopSize.iconNav,
               color: PopColors.ink,
             ),

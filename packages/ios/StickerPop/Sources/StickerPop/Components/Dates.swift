@@ -47,7 +47,7 @@ public struct PopDateTiles: View {
                 }
                 if let onMore {
                     tile(selected: false, label: moreLabel, action: onMore) {
-                        Image(systemName: "calendar").font(.system(size: 22, weight: .bold)).foregroundStyle(PopColors.ink)
+                        PopSymbol("calendar", size: 22).foregroundStyle(PopColors.ink)
                     }
                 }
             }

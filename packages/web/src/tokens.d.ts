@@ -218,6 +218,7 @@ export declare const tokens: {
   };
   readonly space: {
     readonly xs: 4;
+    readonly choiceGap: 6;
     readonly sm: 8;
     readonly md: 12;
     readonly lg: 16;
@@ -240,6 +241,7 @@ export declare const tokens: {
     readonly button: 20;
     readonly addButton: 20;
     readonly tile: 18;
+    readonly choiceTile: 12;
     readonly pill: 19;
     readonly field: 14;
     readonly badge: 10;
@@ -273,6 +275,7 @@ export declare const tokens: {
   };
   readonly size: {
     readonly tapTarget: 48;
+    readonly choiceTile: 48;
     readonly button: 58;
     readonly iconButton: 46;
     readonly chip: 40;
@@ -303,6 +306,7 @@ export declare const tokens: {
     readonly menuMaxWidth: 280;
     readonly menuMaxHeight: 360;
     readonly iconNav: 22;
+    readonly iconChoice: 22;
     readonly iconChip: 16;
     readonly iconTile: 26;
     readonly iconAdd: 28;

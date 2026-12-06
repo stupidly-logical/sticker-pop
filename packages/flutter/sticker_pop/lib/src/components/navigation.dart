@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'sticker_card.dart';
@@ -186,7 +187,7 @@ class PopAddButton extends StatelessWidget {
         onTap: onTap,
         semanticLabel: label,
         child: const Icon(
-          Icons.add_rounded,
+          PopIcons.add,
           size: PopSize.iconAdd,
           color: PopColors.ink,
         ),
@@ -227,21 +228,21 @@ class PopQuickAddRow extends StatelessWidget {
   }) : tiles = <PopQuickAddTile>[
          PopQuickAddTile(
            label: 'Type it',
-           icon: Icons.keyboard_rounded,
+           icon: PopIcons.keyboard,
            color: PopColors.white,
            tiltDegrees: -1.5,
            onTap: onType,
          ),
          PopQuickAddTile(
            label: 'Say it',
-           icon: Icons.mic_rounded,
+           icon: PopIcons.mic,
            color: PopColors.pink,
            tiltDegrees: 1.5,
            onTap: onSay,
          ),
          PopQuickAddTile(
            label: 'Scan it',
-           icon: Icons.document_scanner_rounded,
+           icon: PopIcons.documentScanner,
            color: PopColors.mint,
            tiltDegrees: -1,
            onTap: onScan,

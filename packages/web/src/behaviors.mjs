@@ -1,7 +1,8 @@
 // Sticker Pop behaviours for the web: the interactive parts that CSS alone
 // can't do. No dependencies; works with the markup in components.css.
 import tokens from './tokens.mjs';
-import { popInitials, popAvatarColor, popPageItems } from './format.mjs';
+import { popInitials, popAvatarColor, popPageItems, popFoldChips } from './format.mjs';
+import { popPickerSet, popIconSymbol, popIconLabel } from './icons.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1008,4 +1009,180 @@ export function renderPopPagination(el, { page = 1, count = 1, onChange = () => 
   });
   render();
   return { get page() { return current; }, set(p) { current = p; render(); } };
+}
+
+// ---------------------------------------------------------------------------
+// Choice tiles (icon and colour pickers)
+
+/** The six brights a colour picker offers by default: { name, label, color }. */
+export const popBrights = [
+  ['yellow', 'Yellow'], ['pink', 'Pink'], ['blue', 'Blue'], ['mint', 'Mint'], ['lilac', 'Lilac'], ['orange', 'Orange'],
+].map(([name, label]) => ({ name, label, color: `var(--sp-color-${name})` }));
+
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/**
+ * Renders a grid of choice tiles into `el` (48 × 48, 6 apart; picked: 2.5
+ * outline and the chip shadow). It is a radio group: one tab stop, arrow keys
+ * move between tiles, Space or Enter (or a click) picks. `values` are
+ * strings; `labelOf(v)` is what a screen reader says, `contentOf(v, picked)`
+ * the tile's HTML, `fillOf(v, picked)` its fill. Calls `onChange(value)` and
+ * returns `{ get value, set(value), refresh() }`.
+ */
+export function renderPopChoiceTiles(el, {
+  values, selected = null, label = '', round = false,
+  labelOf = (v) => v, contentOf = () => '', fillOf = () => 'var(--sp-color-white)', onChange = () => {},
+} = {}) {
+  let current = selected;
+  el.classList.add('sp-choice-tiles');
+  el.setAttribute('role', 'radiogroup');
+  if (label) el.setAttribute('aria-label', label);
+  const render = (focusValue) => {
+    const tabValue = values.includes(current) ? current : values[0];
+    el.innerHTML = values.map((v) => {
+      const picked = v === current;
+      return `<button type="button" role="radio" class="sp-choice-tile${round ? ' sp-choice-tile--round' : ''}" data-value="${escHtml(v)}" aria-checked="${picked}" aria-label="${escHtml(labelOf(v))}" tabindex="${v === tabValue ? 0 : -1}" style="background:${fillOf(v, picked)}">${contentOf(v, picked)}</button>`;
+    }).join('');
+    if (focusValue !== undefined) el.querySelector(`[data-value="${CSS.escape(focusValue)}"]`)?.focus();
+  };
+  const pick = (v, focus) => {
+    current = v;
+    render(focus ? v : undefined);
+    onChange(v);
+  };
+  el.addEventListener('click', (e) => {
+    const tile = e.target.closest('.sp-choice-tile');
+    if (tile) pick(tile.dataset.value, true);
+  });
+  el.addEventListener('keydown', (e) => {
+    const tile = e.target.closest('.sp-choice-tile');
+    if (!tile) return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (step === undefined && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    const i = values.indexOf(tile.dataset.value);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? values.length - 1 : (i + step + values.length) % values.length;
+    pick(values[next], true);
+  });
+  render();
+  return { get value() { return current; }, set(v) { current = v; render(); }, refresh() { render(); } };
+}
+
+/**
+ * An icon picker: choice tiles with icons from the picker set (or `icons`, a
+ * list of picker names). The picked tile fills with `color` (pass the colour
+ * chosen alongside); the others stay white. Returns the tiles' controls plus
+ * `setColor(color)`.
+ */
+export function renderPopIconPicker(el, { selected = null, icons = popPickerSet, color = 'var(--sp-color-yellow)', label = 'Icon', onChange = () => {} } = {}) {
+  let fill = color;
+  const tiles = renderPopChoiceTiles(el, {
+    values: icons, selected, label, onChange,
+    labelOf: (n) => popIconLabel(n) ?? n.replaceAll('_', ' '),
+    contentOf: (n) => `<span class="sp-icon" aria-hidden="true">${popIconSymbol(n) ?? n}</span>`,
+    fillOf: (_, picked) => (picked ? fill : 'var(--sp-color-white)'),
+  });
+  return Object.assign(tiles, { setColor(c) { fill = c; tiles.refresh(); } });
+}
+
+/**
+ * A colour picker: round choice tiles filled with each colour (`colors`:
+ * { name, label, color }, the six brights by default). The picked one shows an
+ * ink tick, so the choice never rests on colour alone. Values are the names.
+ */
+export function renderPopColorPicker(el, { selected = null, colors = popBrights, label = 'Colour', onChange = () => {} } = {}) {
+  const byName = new Map(colors.map((c) => [c.name, c]));
+  return renderPopChoiceTiles(el, {
+    values: colors.map((c) => c.name), selected, label, onChange, round: true,
+    labelOf: (n) => byName.get(n).label,
+    contentOf: (_, picked) => (picked ? '<span class="sp-icon" aria-hidden="true">check</span>' : ''),
+    fillOf: (n) => byName.get(n).color,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Chip group (folds to two rows with "More (N)")
+
+/**
+ * Renders a single-choice chip group into `el` that starts folded: as many
+ * chips as fit in two rows (eight at most) and "More (N)". "More" opens every
+ * chip in the same order, then the optional `trailing` action chip and
+ * "Fewer". The picked chip is always visible. `values` are strings or
+ * `{ value, label, icon, color }` (`icon`: a Material Symbols name; `color`: a
+ * CSS colour for the picked fill). Chips are measured as laid out and the
+ * group re-folds when its width changes. Calls `onSelect(value)`; returns
+ * `{ get value, set(value), get open }`.
+ */
+export function renderPopChipGroup(el, {
+  values, selected = null, onSelect = () => {}, trailing = null, label = '',
+  maxRows = 2, maxClosed = 8, moreLabel = (n) => `More (${n})`, fewerLabel = 'Fewer',
+} = {}) {
+  const items = values.map((v) => (typeof v === 'string' ? { value: v, label: v } : { label: v.value, ...v }));
+  let current = selected;
+  let open = false;
+  el.classList.add('sp-chip-group');
+  el.setAttribute('role', 'group');
+  if (label) el.setAttribute('aria-label', label);
+  const chipHtml = ({ text, icon = null, pressed = false, color = null, attrs = '' }) => `<button type="button" class="sp-chip"${pressed === null ? '' : ` aria-pressed="${pressed}"`}${color ? ` style="--sp-chip-fill:${color}"` : ''} ${attrs}>${icon ? `<span class="sp-icon" aria-hidden="true">${icon}</span>` : ''}<span class="sp-chip__label" data-label="${escHtml(text)}">${escHtml(text)}</span></button>`;
+  const itemHtml = (it, i) => chipHtml({ text: it.label, icon: it.icon, pressed: it.value === current, color: it.color, attrs: `data-index="${i}"` });
+
+  const measure = (html) => {
+    const box = document.createElement('div');
+    box.className = 'sp-chip-group__measure';
+    box.innerHTML = html;
+    el.append(box);
+    const widths = [...box.children].map((c) => c.getBoundingClientRect().width);
+    box.remove();
+    return widths;
+  };
+  let lastWidth = 0;
+  const render = (focus) => {
+    const available = el.clientWidth;
+    lastWidth = available;
+    const widths = measure(items.map(itemHtml).join(''));
+    const moreCache = new Map();
+    const moreWidth = (n) => {
+      if (!moreCache.has(n)) moreCache.set(n, measure(chipHtml({ text: moreLabel(n), icon: 'expand_more', pressed: null }))[0]);
+      return moreCache.get(n);
+    };
+    const index = items.findIndex((it) => it.value === current);
+    const fold = popFoldChips({ widths, moreWidth, maxWidth: available, selectedIndex: index < 0 ? null : index, maxRows, maxClosed });
+    const folding = fold.hidden > 0;
+    let html = '';
+    if (folding && !open) {
+      html = fold.shown.map((i) => itemHtml(items[i], i)).join('')
+        + chipHtml({ text: moreLabel(fold.hidden), icon: 'expand_more', pressed: null, attrs: 'data-more aria-expanded="false"' });
+    } else {
+      html = items.map(itemHtml).join('');
+      if (trailing && (open || !folding)) html += chipHtml({ text: trailing.label, icon: trailing.icon, pressed: null, attrs: 'data-trailing' });
+      if (folding && open) html += chipHtml({ text: fewerLabel, icon: 'expand_less', pressed: null, attrs: 'data-fewer aria-expanded="true"' });
+    }
+    el.innerHTML = html;
+    if (focus) el.querySelector(focus)?.focus();
+    return fold;
+  };
+  el.addEventListener('click', (e) => {
+    const chip = e.target.closest('.sp-chip');
+    if (!chip) return;
+    if (chip.hasAttribute('data-more')) {
+      const before = el.querySelectorAll('[data-index]').length;
+      open = true;
+      render(`[data-index]:nth-child(${before + 1})`);
+    } else if (chip.hasAttribute('data-fewer')) {
+      open = false;
+      render('[data-more]');
+    } else if (chip.hasAttribute('data-trailing')) {
+      trailing?.onClick?.();
+    } else {
+      const it = items[Number(chip.dataset.index)];
+      current = it.value;
+      render(`[data-index="${chip.dataset.index}"]`);
+      onSelect(it.value);
+    }
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { if (el.clientWidth !== lastWidth) render(); }).observe(el);
+  }
+  render();
+  return { get value() { return current; }, set(v) { current = v; render(); }, get open() { return open; } };
 }

@@ -79,6 +79,7 @@
   "space": {
     "$type": "dimension",
     "xs": { "$value": 4 },
+    "choiceGap": { "$value": 6, "$description": "Between choice tiles, both ways" },
     "sm": { "$value": 8 },
     "md": { "$value": 12 },
     "lg": { "$value": 16 },
@@ -105,6 +106,7 @@
     "button": { "$value": 20 },
     "addButton": { "$value": 20 },
     "tile": { "$value": 18 },
+    "choiceTile": { "$value": 12, "$description": "Square (icon) choice tiles; colour tiles are circles" },
     "pill": { "$value": 19 },
     "field": { "$value": 14 },
     "badge": { "$value": 10 },
@@ -146,6 +148,7 @@
   "size": {
     "$type": "dimension",
     "tapTarget": { "$value": 48 },
+    "choiceTile": { "$value": "{size.tapTarget}", "$description": "Icon and colour choice tiles" },
     "button": { "$value": 58 },
     "iconButton": { "$value": 46 },
     "chip": { "$value": 40 },
@@ -176,6 +179,7 @@
     "menuMaxWidth": { "$value": 280 },
     "menuMaxHeight": { "$value": 360, "$description": "Taller menus and select lists scroll" },
     "iconNav": { "$value": 22 },
+    "iconChoice": { "$value": 22, "$description": "Icon inside a choice tile" },
     "iconChip": { "$value": 16 },
     "iconTile": { "$value": 26 },
     "iconAdd": { "$value": 28 },

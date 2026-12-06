@@ -36,7 +36,7 @@ public struct PopSettingsRow: View {
         } label: {
             HStack(spacing: PopSpace.md) {
                 if let systemImage {
-                    Image(systemName: systemImage).font(.system(size: 18, weight: .bold)).foregroundStyle(PopColors.ink).frame(width: PopSize.iconNav)
+                    PopSymbol(systemImage, size: 18).foregroundStyle(PopColors.ink).frame(width: PopSize.iconNav)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     PopText(title, PopTextSpecs.input)
@@ -47,7 +47,7 @@ public struct PopSettingsRow: View {
                     PopSwitch(isOn: isOn, label: title).allowsHitTesting(false)
                 } else {
                     if let value { PopText(value, PopTextSpecs.input, color: PopColors.inkMuted).lineLimit(1) }
-                    if action != nil { Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).foregroundStyle(PopColors.ink) }
+                    if action != nil { PopSymbol("chevron.right", size: 15).foregroundStyle(PopColors.ink) }
                 }
             }
             .padding(.leading, PopSpace.lg)

@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -25,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopMotion
@@ -70,7 +69,7 @@ fun PopTopBar(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PopSpace.sm)) {
             if (onBack != null) {
-                PopIconButton(Icons.AutoMirrored.Rounded.ArrowBack, backLabel, onClick = onBack)
+                PopIconButton(PopIcons.ArrowBack, backLabel, onClick = onBack)
                 Spacer(Modifier.width(PopSpace.xs))
             }
             PopText(

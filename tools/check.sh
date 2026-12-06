@@ -9,6 +9,9 @@ cd "$(dirname "$0")/.."
 echo "== tokens"
 node tools/build-tokens.mjs --check
 
+echo "== icons"
+python3 tools/build_icons.py --check
+
 echo "== versions"
 node tools/check-version.mjs
 
@@ -49,7 +52,7 @@ if [ -n "${ANDROID_HOME:-}" ] && command -v java >/dev/null; then
     # Android's screenshot renderer has no ARM Linux build: there, run the
     # unit tests only and leave screenshots to macOS and x86 Linux (CI).
     if [ "$(uname -s)-$(uname -m)" = "Linux-aarch64" ]; then
-      ${GRADLE:-./gradlew} -q --no-daemon :stickerpop:compileDebugKotlin :stickerpop:testDebugUnitTest --tests 'dev.stickerpop.PopFormatTest'
+      ${GRADLE:-./gradlew} -q --no-daemon :stickerpop:compileDebugKotlin :stickerpop:testDebugUnitTest --tests 'dev.stickerpop.PopFormatTest' --tests 'dev.stickerpop.ChipFoldTest'
       echo "compose: compiled; format tests passed; screenshots skipped on ARM Linux"
     else
       ${GRADLE:-./gradlew} -q :stickerpop:testDebugUnitTest :stickerpop:verifyPaparazziDebug :sample:assembleDebug

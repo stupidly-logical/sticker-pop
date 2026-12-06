@@ -5,11 +5,14 @@
 library;
 
 export 'src/components/attachment.dart';
+export 'src/icons/pop_icons.g.dart';
 export 'src/components/avatar.dart';
 export 'src/components/badges_and_lists.dart';
 export 'src/components/banner.dart';
 export 'src/components/buttons.dart';
 export 'src/components/checks.dart';
+export 'src/components/chip_group.dart';
+export 'src/components/choice_tiles.dart';
 export 'src/components/data_viz.dart';
 export 'src/components/dates.dart';
 export 'src/components/empty_state.dart';

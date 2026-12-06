@@ -23,7 +23,7 @@ public struct PopSearchField: View {
     public var body: some View {
         HStack(spacing: PopSpace.md) {
             HStack(spacing: PopSpace.sm) {
-                Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .bold)).foregroundStyle(PopColors.ink)
+                PopSymbol("magnifyingglass", size: 17).foregroundStyle(PopColors.ink)
                     .accessibilityHidden(true)
                 TextField("", text: $text, prompt: Text(hint).foregroundColor(PopColors.inkMuted))
                     .font(.pop(PopTextSpecs.input.size, weight: PopTextSpecs.input.weight))
@@ -34,7 +34,7 @@ public struct PopSearchField: View {
                     .onSubmit(onSubmit)
                 if !text.isEmpty {
                     Button { text = ""; focused = true } label: {
-                        Image(systemName: "xmark.circle.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(PopColors.ink)
+                        PopSymbol("xmark.circle.fill", size: 18).foregroundStyle(PopColors.ink)
                             .frame(width: 40, height: 40).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

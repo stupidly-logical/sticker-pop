@@ -4,12 +4,13 @@ import tokens from './sp/tokens.mjs';
 import { components, groups } from './content/components.js';
 import { guidePages } from './content/guides.js';
 import { foundationPages } from './content/foundations.js';
+import * as icons from './sp/icons.mjs';
 import { otherPages } from './content/pages.js';
 import { esc, kebab, store, contrast } from './content/util.js';
-import { stabilizePopChips, wirePopDials, layoutPopDial, wirePopMenus, wirePopSelects, wirePopTopBars, wirePopSearch, wirePopDateTiles, mountPopCalendar, wirePopTabs, wirePopSliders, wirePopSteppers, wirePopKeypads, wirePopAvatars, wirePopTooltips, wirePopTagInputs, wirePopAttachments, wirePopPullToRefresh, renderPopPagination, renderPopPin } from './sp/behaviors.mjs';
+import { stabilizePopChips, wirePopDials, layoutPopDial, wirePopMenus, wirePopSelects, wirePopTopBars, wirePopSearch, wirePopDateTiles, mountPopCalendar, wirePopTabs, wirePopSliders, wirePopSteppers, wirePopKeypads, wirePopAvatars, wirePopTooltips, wirePopTagInputs, wirePopAttachments, wirePopPullToRefresh, renderPopPagination, renderPopPin, renderPopIconPicker, renderPopColorPicker, renderPopChipGroup } from './sp/behaviors.mjs';
 import { applyPopKey } from './sp/format.mjs';
 
-const VERSION = '0.1.2';
+const VERSION = '0.2.0';
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
 
@@ -116,6 +117,17 @@ function wireDemos(root) {
   root.querySelectorAll('.sp-pin[data-value]').forEach((p) => renderPopPin(p, p.dataset.value, { error: p.dataset.error === 'true' }));
   root.querySelectorAll('[data-keypad-for]').forEach((pad) => { const out = document.getElementById(pad.dataset.keypadFor); let v = out.dataset.value ?? ''; pad.addEventListener('pop-key', (e) => { v = applyPopKey(v, e.detail.key); out.textContent = '₹' + (v || '0'); }); });
   root.querySelectorAll('[data-inr-for]').forEach((out) => { const i = document.getElementById(out.dataset.inrFor); const f = () => { out.textContent = '₹' + Number(i.value).toLocaleString('en-IN'); i.setAttribute('aria-valuetext', out.textContent); }; i.addEventListener('input', f); f(); });
+  root.querySelectorAll('[data-chip-group]').forEach((el) => renderPopChipGroup(el, {
+    values: ['Food', 'Groceries', 'Transport', 'Rent', 'Bills', 'Shopping', 'Health', 'Travel', 'Pets', 'Gifts', 'Education', 'Other'],
+    selected: el.dataset.chipGroup || 'Food', label: 'Category',
+    trailing: { label: 'New', icon: 'add', onClick: () => toast('New category opens here') },
+  }));
+  root.querySelectorAll('[data-choice-demo]').forEach((el) => {
+    const colorOf = (n) => `var(--sp-color-${n})`;
+    let color = 'mint';
+    const icons = renderPopIconPicker(el.querySelector('[data-icons]'), { selected: 'paw', color: colorOf(color) });
+    renderPopColorPicker(el.querySelector('[data-colors]'), { selected: color, onChange: (c) => { color = c; icons.setColor(colorOf(c)); } });
+  });
   root.querySelectorAll('[data-pagination]').forEach((el) => renderPopPagination(el, { page: Number(el.dataset.page), count: Number(el.dataset.count) }));
   root.querySelectorAll('[data-refresh-demo]').forEach((el) => {
     const r = wirePopPullToRefresh(el.querySelector('[data-refresh-list]'), () => new Promise((done) => setTimeout(() => { toast('Up to date'); done(); }, 1200)));
@@ -203,7 +215,7 @@ function componentPage(c) {
   </div>`;
 }
 
-const ctx = { esc, kebab, tokens, codeBlock, contrast, components };
+const ctx = { esc, kebab, tokens, codeBlock, contrast, components, icons };
 const allPages = [...otherPages, ...foundationPages, ...guidePages];
 
 const menuBtn = document.querySelector('.menu-btn');

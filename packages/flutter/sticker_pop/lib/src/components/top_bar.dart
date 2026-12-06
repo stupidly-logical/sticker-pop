@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -93,7 +94,7 @@ class _PopTopBarState extends State<PopTopBar> {
     final row = Row(
       children: <Widget>[
         if (widget.onBack != null) ...<Widget>[
-          PopIconButton(icon: Icons.arrow_back_rounded, label: widget.backLabel, onTap: widget.onBack),
+          PopIconButton(icon: PopIcons.arrowBack, label: widget.backLabel, onTap: widget.onBack),
           const SizedBox(width: PopSpace.md),
         ],
         Expanded(child: title),

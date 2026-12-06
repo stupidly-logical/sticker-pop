@@ -1,4 +1,4 @@
-// Foundations: principles, colour, type, spacing/shape. Rendered from tokens.
+// Foundations: principles, colour, type, spacing/shape, icons. Rendered from tokens.
 
 export const foundationPages = [
   {
@@ -135,5 +135,25 @@ export const foundationPages = [
         <p>Motion is still to be designed. Today there are a few small transitions, and every duration comes from these tokens, so animation can be added or retuned in one place. When it's designed, it will honour the system's reduce-motion setting.</p>
         ${table('motion', () => '', ' ms')}`;
     },
+  },
+  {
+    id: 'icons',
+    title: 'Icons',
+    render: ({ codeBlock, esc, icons: { popPickerSet, popIconSymbol, popIconLabel } }) => `
+      <h1>Icons</h1>
+      <p class="lede">Material Symbols Rounded, filled, weight 500, always ink: 22 in navigation and headers, 16 in chips, 26–28 on big action tiles. The same picture on every platform: Flutter, Compose and SwiftUI bundle the icons the library needs (built by <code>tools/build_icons.py</code>), and the web uses the Material Symbols Rounded font.</p>
+      <h2>The picker set</h2>
+      <p>${popPickerSet.length} icons for icon pickers, like a category editor. Each has a name that says what the picture shows (never what an app uses it for) and the words a screen reader says. Apps store the name and keep their own mapping from their data to it. Names are stable: renaming or removing one is a breaking change; new ones are added at the end, before <code>dots</code>.</p>
+      ${codeBlock({
+        flutter: "PopIcons.pickerSet            // ['coffee_cup', 'shopping_cart', …]\nPopIcons.byName('paw')         // IconData\nPopIcons.labelOf('paw')        // 'Paw'\nIcon(PopIcons.paw, size: 22, color: PopColors.ink)",
+        compose: 'PopIcons.pickerSet             // listOf("coffee_cup", "shopping_cart", …)\nPopIcons.byName("paw")         // ImageVector\nPopIcons.labelOf("paw")        // "Paw"\nPopIcon(PopIcons.Paw, 22.dp)',
+        swift: 'PopIcon.pickerSet              // ["coffee_cup", "shopping_cart", …]\nPopIcon.byName("paw")          // PopIcon\nPopIcon.labelOf("paw")         // "Paw"\nPopIconView(.paw, size: 22)',
+        html: "import { popPickerSet, popIconHtml, popIconLabel } from '@sticker-pop/web/icons.mjs';\npopIconHtml('paw')   // <span class=\"sp-icon\" aria-hidden=\"true\">pets</span>\npopIconLabel('paw')  // 'Paw'",
+      })}
+      <div class="icon-grid">
+        ${popPickerSet.map((n) => `<figure class="icon-cell"><span class="sp-icon" aria-hidden="true">${popIconSymbol(n)}</span><figcaption><strong>${esc(popIconLabel(n))}</strong><code>${n}</code></figcaption></figure>`).join('')}
+      </div>
+      <h2>The library's own icons</h2>
+      <p><code>PopIcons</code> also holds the icons components use (close, chevrons, check, add and the rest), plus unfilled versions for the bottom navigation's unselected tabs. Components on every platform draw their own icons from this set, so an app that uses Material Symbols Rounded matches them.</p>`,
   },
 ];

@@ -34,7 +34,7 @@ public struct PopAttachmentTile: View {
                 ZStack {
                     PopColors.paper
                     if let preview { preview.resizable().scaledToFill() }
-                    else { Image(systemName: "doc.text.fill").font(.system(size: 22, weight: .bold)).foregroundStyle(PopColors.ink) }
+                    else { PopSymbol("doc.text.fill", size: 22).foregroundStyle(PopColors.ink) }
                 }
                 .frame(width: 48, height: 48)
                 .clipShape(RoundedRectangle(cornerRadius: PopRadius.badge, style: .continuous))
@@ -46,7 +46,7 @@ public struct PopAttachmentTile: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onRemove {
                     Button(action: onRemove) {
-                        Image(systemName: "xmark").font(.system(size: 16, weight: .heavy)).foregroundStyle(PopColors.ink)
+                        PopSymbol("xmark", size: 16).foregroundStyle(PopColors.ink)
                             .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -58,7 +58,7 @@ public struct PopAttachmentTile: View {
         } else {
             Button(action: onPick) {
                 VStack(spacing: 0) {
-                    Image(systemName: systemImage).font(.system(size: 22, weight: .bold)).foregroundStyle(PopColors.ink)
+                    PopSymbol(systemImage, size: 22).foregroundStyle(PopColors.ink)
                         .padding(.bottom, PopSpace.xs)
                     PopText(label, PopTextSpecs.tileLabel).multilineTextAlignment(.center)
                     PopText(caption, PopTextSpecs.caption).multilineTextAlignment(.center)

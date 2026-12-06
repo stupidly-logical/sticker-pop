@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -50,9 +51,9 @@ class PopBanner extends StatelessWidget {
   IconData get _icon =>
       icon ??
       switch (tone) {
-        PopBannerTone.info => Icons.info_outline_rounded,
-        PopBannerTone.warning => Icons.warning_amber_rounded,
-        PopBannerTone.success => Icons.check_circle_outline_rounded,
+        PopBannerTone.info => PopIcons.info,
+        PopBannerTone.warning => PopIcons.warning,
+        PopBannerTone.success => PopIcons.checkCircle,
       };
 
   @override
@@ -90,7 +91,7 @@ class PopBanner extends StatelessWidget {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onDismiss,
-                  child: const SizedBox.square(dimension: 40, child: Icon(Icons.close_rounded, size: 20, color: PopColors.ink)),
+                  child: const SizedBox.square(dimension: 40, child: Icon(PopIcons.close, size: 20, color: PopColors.ink)),
                 ),
               )
             else

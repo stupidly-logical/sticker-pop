@@ -117,3 +117,32 @@ export function popPageItems(page, count) {
   if (page >= count - 3) return [1, null, count - 4, count - 3, count - 2, count - 1, count];
   return [1, null, page - 1, page, page + 1, null, count];
 }
+
+/**
+ * The chip group's folding rule, the same on every platform. `widths` are
+ * the chips' widths in order, `moreWidth(n)` the width of "More (n)",
+ * `maxWidth` the space available. Shows as many chips as fit in `maxRows`
+ * rows together with "More (n)", at most `maxClosed`; when every chip fits
+ * (and there are no more than `maxClosed`) nothing is hidden. The picked chip
+ * (`selectedIndex`) is always shown: if it isn't among the first ones, it
+ * takes the last shown place. Returns `{ shown: [indexes], hidden }`.
+ */
+export function popFoldChips({ widths, moreWidth, maxWidth, selectedIndex = null, spacing = 8, maxRows = 2, maxClosed = 8 }) {
+  const n = widths.length;
+  const fits = (ws) => {
+    let rows = 0;
+    let x = 0;
+    for (const raw of ws) {
+      const w = Math.min(raw, maxWidth);
+      if (rows === 0 || x + spacing + w > maxWidth) { rows += 1; x = w; } else { x += spacing + w; }
+    }
+    return rows <= maxRows;
+  };
+  if (n <= maxClosed && fits(widths)) return { shown: widths.map((_, i) => i), hidden: 0 };
+  for (let c = Math.min(maxClosed, n - 1); c >= 0; c -= 1) {
+    const shown = Array.from({ length: c }, (_, i) => i);
+    if (selectedIndex !== null && selectedIndex >= c && c > 0) shown[c - 1] = selectedIndex;
+    if (fits([...shown.map((i) => widths[i]), moreWidth(n - c)])) return { shown, hidden: n - c };
+  }
+  return { shown: [], hidden: n };
+}

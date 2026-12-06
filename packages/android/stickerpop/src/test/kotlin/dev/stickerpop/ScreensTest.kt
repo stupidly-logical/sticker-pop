@@ -30,7 +30,7 @@ class ScreensTest {
 class GalleryTest {
     @get:Rule
     val paparazzi = Paparazzi(
-        deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 390, screenHeight = 12000, xdpi = 160, ydpi = 160, density = Density.MEDIUM),
+        deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 390, screenHeight = 13000, xdpi = 160, ydpi = 160, density = Density.MEDIUM),
         useDeviceResolution = true,
         maxPercentDifference = 0.1,
     )

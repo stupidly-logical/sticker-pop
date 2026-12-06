@@ -2,6 +2,14 @@
 
 All four libraries share one version.
 
+## Unreleased
+
+- Icons are Material Symbols Rounded on all four platforms, as the spec says, generated
+  from one list (`icons/sticker-pop.icons.json`, `tools/build_icons.py`). New
+  `PopIcons` with a 49-icon picker set (`pickerSet`, `byName`, `labelOf`) whose names
+  say what each icon shows, including church, mosque, synagogue and Buddhist and Hindu
+  temples. The docs site has an Icons page.
+
 ## 0.1.2 (2026-12-02)
 
 - Flutter: a snackbar with an action (like "Deleted · Undo") now goes after

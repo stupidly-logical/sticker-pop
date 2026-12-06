@@ -9,6 +9,8 @@ All four libraries share one version.
   `PopIcons` with a 49-icon picker set (`pickerSet`, `byName`, `labelOf`) whose names
   say what each icon shows, including church, mosque, synagogue and Buddhist and Hindu
   temples. The docs site has an Icons page.
+- Choice tiles on all four platforms: `PopIconPicker` and `PopColorPicker` (built on
+  `PopChoiceTiles`) for picking one icon or colour, like in a category editor.
 
 ## 0.1.2 (2026-12-02)
 

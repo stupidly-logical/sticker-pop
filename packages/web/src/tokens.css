@@ -23,6 +23,7 @@
   --sp-font-weight-label: 700;
   --sp-font-weight-strong: 800;
   --sp-space-xs: 4px;
+  --sp-space-choice-gap: 6px;
   --sp-space-sm: 8px;
   --sp-space-md: 12px;
   --sp-space-lg: 16px;
@@ -41,6 +42,7 @@
   --sp-radius-button: 20px;
   --sp-radius-add-button: 20px;
   --sp-radius-tile: 18px;
+  --sp-radius-choice-tile: 12px;
   --sp-radius-pill: 19px;
   --sp-radius-field: 14px;
   --sp-radius-badge: 10px;
@@ -68,6 +70,7 @@
   --sp-tilt-add-button: -6deg;
   --sp-tilt-max: 6deg;
   --sp-size-tap-target: 48px;
+  --sp-size-choice-tile: var(--sp-size-tap-target);
   --sp-size-button: 58px;
   --sp-size-icon-button: 46px;
   --sp-size-chip: 40px;
@@ -98,6 +101,7 @@
   --sp-size-menu-max-width: 280px;
   --sp-size-menu-max-height: 360px;
   --sp-size-icon-nav: 22px;
+  --sp-size-icon-choice: 22px;
   --sp-size-icon-chip: 16px;
   --sp-size-icon-tile: 26px;
   --sp-size-icon-add: 28px;

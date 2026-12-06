@@ -2,6 +2,7 @@
 // can't do. No dependencies; works with the markup in components.css.
 import tokens from './tokens.mjs';
 import { popInitials, popAvatarColor, popPageItems } from './format.mjs';
+import { popPickerSet, popIconSymbol, popIconLabel } from './icons.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1008,4 +1009,93 @@ export function renderPopPagination(el, { page = 1, count = 1, onChange = () => 
   });
   render();
   return { get page() { return current; }, set(p) { current = p; render(); } };
+}
+
+// ---------------------------------------------------------------------------
+// Choice tiles (icon and colour pickers)
+
+/** The six brights a colour picker offers by default: { name, label, color }. */
+export const popBrights = [
+  ['yellow', 'Yellow'], ['pink', 'Pink'], ['blue', 'Blue'], ['mint', 'Mint'], ['lilac', 'Lilac'], ['orange', 'Orange'],
+].map(([name, label]) => ({ name, label, color: `var(--sp-color-${name})` }));
+
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/**
+ * Renders a grid of choice tiles into `el` (48 × 48, 6 apart; picked: 2.5
+ * outline and the chip shadow). It is a radio group: one tab stop, arrow keys
+ * move between tiles, Space or Enter (or a click) picks. `values` are
+ * strings; `labelOf(v)` is what a screen reader says, `contentOf(v, picked)`
+ * the tile's HTML, `fillOf(v, picked)` its fill. Calls `onChange(value)` and
+ * returns `{ get value, set(value), refresh() }`.
+ */
+export function renderPopChoiceTiles(el, {
+  values, selected = null, label = '', round = false,
+  labelOf = (v) => v, contentOf = () => '', fillOf = () => 'var(--sp-color-white)', onChange = () => {},
+} = {}) {
+  let current = selected;
+  el.classList.add('sp-choice-tiles');
+  el.setAttribute('role', 'radiogroup');
+  if (label) el.setAttribute('aria-label', label);
+  const render = (focusValue) => {
+    const tabValue = values.includes(current) ? current : values[0];
+    el.innerHTML = values.map((v) => {
+      const picked = v === current;
+      return `<button type="button" role="radio" class="sp-choice-tile${round ? ' sp-choice-tile--round' : ''}" data-value="${escHtml(v)}" aria-checked="${picked}" aria-label="${escHtml(labelOf(v))}" tabindex="${v === tabValue ? 0 : -1}" style="background:${fillOf(v, picked)}">${contentOf(v, picked)}</button>`;
+    }).join('');
+    if (focusValue !== undefined) el.querySelector(`[data-value="${CSS.escape(focusValue)}"]`)?.focus();
+  };
+  const pick = (v, focus) => {
+    current = v;
+    render(focus ? v : undefined);
+    onChange(v);
+  };
+  el.addEventListener('click', (e) => {
+    const tile = e.target.closest('.sp-choice-tile');
+    if (tile) pick(tile.dataset.value, true);
+  });
+  el.addEventListener('keydown', (e) => {
+    const tile = e.target.closest('.sp-choice-tile');
+    if (!tile) return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (step === undefined && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    const i = values.indexOf(tile.dataset.value);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? values.length - 1 : (i + step + values.length) % values.length;
+    pick(values[next], true);
+  });
+  render();
+  return { get value() { return current; }, set(v) { current = v; render(); }, refresh() { render(); } };
+}
+
+/**
+ * An icon picker: choice tiles with icons from the picker set (or `icons`, a
+ * list of picker names). The picked tile fills with `color` (pass the colour
+ * chosen alongside); the others stay white. Returns the tiles' controls plus
+ * `setColor(color)`.
+ */
+export function renderPopIconPicker(el, { selected = null, icons = popPickerSet, color = 'var(--sp-color-yellow)', label = 'Icon', onChange = () => {} } = {}) {
+  let fill = color;
+  const tiles = renderPopChoiceTiles(el, {
+    values: icons, selected, label, onChange,
+    labelOf: (n) => popIconLabel(n) ?? n.replaceAll('_', ' '),
+    contentOf: (n) => `<span class="sp-icon" aria-hidden="true">${popIconSymbol(n) ?? n}</span>`,
+    fillOf: (_, picked) => (picked ? fill : 'var(--sp-color-white)'),
+  });
+  return Object.assign(tiles, { setColor(c) { fill = c; tiles.refresh(); } });
+}
+
+/**
+ * A colour picker: round choice tiles filled with each colour (`colors`:
+ * { name, label, color }, the six brights by default). The picked one shows an
+ * ink tick, so the choice never rests on colour alone. Values are the names.
+ */
+export function renderPopColorPicker(el, { selected = null, colors = popBrights, label = 'Colour', onChange = () => {} } = {}) {
+  const byName = new Map(colors.map((c) => [c.name, c]));
+  return renderPopChoiceTiles(el, {
+    values: colors.map((c) => c.name), selected, label, onChange, round: true,
+    labelOf: (n) => byName.get(n).label,
+    contentOf: (_, picked) => (picked ? '<span class="sp-icon" aria-hidden="true">check</span>' : ''),
+    fillOf: (n) => byName.get(n).color,
+  });
 }

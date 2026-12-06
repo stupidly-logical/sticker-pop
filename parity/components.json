@@ -460,6 +460,34 @@
       ]
     },
     {
+      "id": "choice-tiles",
+      "flutter": [
+        "PopChoiceTiles",
+        "PopIconPicker",
+        "PopColorPicker",
+        "PopColorChoice"
+      ],
+      "compose": [
+        "PopChoiceTiles",
+        "PopIconPicker",
+        "PopColorPicker",
+        "PopColorChoice"
+      ],
+      "swiftui": [
+        "PopChoiceTiles",
+        "PopIconPicker",
+        "PopColorPicker",
+        "PopColorChoice"
+      ],
+      "web": [
+        ".sp-choice-tiles",
+        ".sp-choice-tile",
+        "renderPopChoiceTiles()",
+        "renderPopIconPicker()",
+        "renderPopColorPicker()"
+      ]
+    },
+    {
       "id": "pagination",
       "flutter": [
         "PopPagination",

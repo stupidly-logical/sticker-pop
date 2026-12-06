@@ -54,6 +54,8 @@ public struct PopGallery: View {
     @State private var amount = "1250.50"
     @State private var account: String? = "hdfc"
     @State private var paidFrom: String? = nil
+    @State private var pickColor: String? = "mint"
+    @State private var pickIcon: String? = "paw"
     @State private var transfers = true
     @State private var query = ""
     @State private var tab = 0
@@ -196,6 +198,12 @@ public struct PopGallery: View {
                             PopFieldRow("Account", showChevron: true, divider: false, action: {}) { PopText("HDFC ·· 4821", PopTextSpecs.rowTitle) }
                         }
                     }
+                }
+
+                GallerySection(title: "Choice tiles") {
+                    PopColorPicker(selection: $pickColor)
+                    PopIconPicker(selection: $pickIcon,
+                                  color: PopColorChoice.brights.first { $0.name == pickColor }?.color ?? PopColors.yellow)
                 }
 
                 GallerySection(title: "Pagination") {

@@ -17,6 +17,8 @@ class _PopGalleryState extends State<PopGallery> {
   final GlobalKey _chipKey = GlobalKey();
   String _segment = 'Expense';
   String _chip = 'Food';
+  String _pickColor = 'mint';
+  String? _pickIcon = 'paw';
   bool _switch = true;
   int _nav = 0;
   final Set<String> _tags = <String>{'Office', 'Trip'};
@@ -390,6 +392,19 @@ class _PopGalleryState extends State<PopGallery> {
                         ),
                       ],
                     ),
+                  ),
+                ],
+              ),
+
+              _Section(
+                'Choice tiles',
+                children: <Widget>[
+                  PopColorPicker(selected: _pickColor, onChanged: (c) => setState(() => _pickColor = c)),
+                  const SizedBox(height: PopSpace.lg),
+                  PopIconPicker(
+                    selected: _pickIcon,
+                    color: PopColorChoice.brights.firstWhere((c) => c.name == _pickColor).color,
+                    onChanged: (i) => setState(() => _pickIcon = i),
                   ),
                 ],
               ),

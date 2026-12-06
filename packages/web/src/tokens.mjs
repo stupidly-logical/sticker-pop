@@ -218,6 +218,7 @@ export const tokens = {
   },
   "space": {
     "xs": 4,
+    "choiceGap": 6,
     "sm": 8,
     "md": 12,
     "lg": 16,
@@ -240,6 +241,7 @@ export const tokens = {
     "button": 20,
     "addButton": 20,
     "tile": 18,
+    "choiceTile": 12,
     "pill": 19,
     "field": 14,
     "badge": 10,
@@ -273,6 +275,7 @@ export const tokens = {
   },
   "size": {
     "tapTarget": 48,
+    "choiceTile": 48,
     "button": 58,
     "iconButton": 46,
     "chip": 40,
@@ -303,6 +306,7 @@ export const tokens = {
     "menuMaxWidth": 280,
     "menuMaxHeight": 360,
     "iconNav": 22,
+    "iconChoice": 22,
     "iconChip": 16,
     "iconTile": 26,
     "iconAdd": 28,

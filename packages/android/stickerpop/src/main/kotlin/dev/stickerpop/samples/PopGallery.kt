@@ -101,6 +101,8 @@ private val slices = listOf(
 fun PopGallery(onOpenHome: () -> Unit = {}) {
     var segment by remember { mutableStateOf("Expense") }
     var chip by remember { mutableStateOf("Food") }
+    var pickColor by remember { mutableStateOf("mint") }
+    var pickIcon by remember { mutableStateOf<String?>("paw") }
     var switchOn by remember { mutableStateOf(true) }
     var nav by remember { mutableIntStateOf(0) }
     val tags = remember { mutableStateListOf("Office", "Trip") }
@@ -245,6 +247,11 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         PopFieldRow("Paid to") { PopText("Chai Point", PopTextSpecs.rowTitle) }
                         PopFieldRow("Account", showChevron = true, divider = false, onClick = {}) { PopText("HDFC ·· 4821", PopTextSpecs.rowTitle) }
                     }
+                }
+
+                Section("Choice tiles") {
+                    PopColorPicker(pickColor, { pickColor = it })
+                    PopIconPicker(pickIcon, { pickIcon = it }, color = PopColorChoice.brights.first { it.name == pickColor }.color)
                 }
 
                 Section("Pagination") {

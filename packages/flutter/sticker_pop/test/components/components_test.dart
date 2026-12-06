@@ -873,6 +873,38 @@ void main() {
     });
   });
 
+  group('PopChoiceTiles', () {
+    testWidgets('colour picks show a tick; the icon tile fills with the chosen colour', (tester) async {
+      var color = 'mint';
+      String? icon = 'paw';
+      await pumpPop(tester, onPaper(StatefulBuilder(
+        builder: (context, setState) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            PopColorPicker(selected: color, onChanged: (c) => setState(() => color = c)),
+            PopIconPicker(
+              selected: icon,
+              icons: const <String>['coffee_cup', 'paw', 'dots'],
+              color: PopColorChoice.brights.firstWhere((c) => c.name == color).color,
+              onChanged: (i) => setState(() => icon = i),
+            ),
+          ],
+        ),
+      )));
+      expect(find.byIcon(PopIcons.check), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Lilac'));
+      await tester.pumpAndSettle();
+      expect(color, 'lilac');
+      await tester.tap(find.bySemanticsLabel('Coffee cup'));
+      await tester.pumpAndSettle();
+      expect(icon, 'coffee_cup');
+      final tile = tester.widget<AnimatedContainer>(find.ancestor(of: find.byIcon(PopIcons.coffeeCup), matching: find.byType(AnimatedContainer)));
+      expect((tile.decoration! as BoxDecoration).color, PopColors.lilac);
+      expect(tester.getSemantics(find.bySemanticsLabel('Coffee cup')), isSemantics(isSelected: true, isButton: true));
+      expect(tester.getSize(find.ancestor(of: find.byIcon(PopIcons.paw), matching: find.byType(AnimatedContainer))), const Size(48, 48));
+    });
+  });
+
   group('Tilt guard', () {
     test('cards reject tilt beyond ±3°', () {
       expect(() => StickerCard(tiltDegrees: 4, child: const SizedBox()), throwsAssertionError);

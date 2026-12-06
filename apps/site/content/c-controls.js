@@ -52,6 +52,20 @@ export const controls = [
     a11y: 'The label is required by the API in every library: icon-only controls must be named.',
   },
   {
+    id: 'choice-tiles', name: 'Choice tiles', group: 'Selection', platforms: ALL,
+    summary: 'A grid of small tiles for picking one icon or one colour, like when someone makes their own category. Icon tiles are rounded squares; colour tiles are circles. The picked icon tile fills with the colour picked alongside, so the preview matches; the picked colour shows a tick.',
+    states: [{ label: 'Pick a colour, then an icon', wide: true, html: '<div class="full" data-choice-demo style="display:grid;gap:16px"><div data-colors></div><div data-icons></div></div>' }],
+    code: {
+      flutter: "PopColorPicker(selected: color, onChanged: (c) => setState(() => color = c))\nPopIconPicker(\n  selected: icon,                          // a picker name, like 'paw'\n  color: PopColorChoice.brights.firstWhere((c) => c.name == color).color,\n  onChanged: (i) => setState(() => icon = i),\n)",
+      compose: 'PopColorPicker(color, { color = it })\nPopIconPicker(icon, { icon = it }, color = PopColorChoice.brights.first { it.name == color }.color)',
+      swift: 'PopColorPicker(selection: $color)\nPopIconPicker(selection: $icon, color: PopColorChoice.brights.first { $0.name == color }?.color ?? PopColors.yellow)',
+      html: "<div id=\"colours\"></div>\n<div id=\"icons\"></div>\n\n<script type=\"module\">\n  import { renderPopIconPicker, renderPopColorPicker } from '@sticker-pop/web/behaviors.mjs';\n  const icons = renderPopIconPicker(document.getElementById('icons'), { selected: 'paw' });\n  renderPopColorPicker(document.getElementById('colours'), {\n    selected: 'yellow',\n    onChange: (c) => icons.setColor(`var(--sp-color-${c})`),\n  });\n</script>",
+    },
+    spec: [['Tile', '48 × 48, white; icons: radius 12, colours: circle; 6 apart both ways; never tilted'], ['At rest', '2 ink outline'], ['Picked', '2.5 outline and the chip hard shadow (2); icon tiles fill with the chosen colour, colour tiles show a 22 ink tick'], ['Icon', '22, ink, from the picker set'], ['Colours', 'the six brights by default'], ['Order', 'colours (one short row) before icons, so both stay in reach with the keyboard up']],
+    rules: ['The app keeps which icon means what: store the picker name (paw), not a meaning.', 'Use PopChoiceTiles directly for other small one-of sets.'],
+    a11y: 'Each tile is one control with a spoken label ("Paw", "Mint") and a selected state; its drawing is hidden. On the web the tiles are a radio group: one tab stop, arrow keys move, Space or Enter picks.',
+  },
+  {
     id: 'chip', name: 'PopChip', group: 'Selection', platforms: ALL,
     summary: 'A selectable pill. Selection is shown by fill, a thicker outline, a 2/2 shadow and bolder text, never by colour alone.',
     states: [

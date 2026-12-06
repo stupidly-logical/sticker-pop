@@ -140,6 +140,8 @@ abstract final class PopTextSpecs {
 
 abstract final class PopSpace {
   static const double xs = 4.0;
+  /// Between choice tiles, both ways
+  static const double choiceGap = 6.0;
   static const double sm = 8.0;
   static const double md = 12.0;
   static const double lg = 16.0;
@@ -172,6 +174,8 @@ abstract final class PopRadius {
   static const double button = 20.0;
   static const double addButton = 20.0;
   static const double tile = 18.0;
+  /// Square (icon) choice tiles; colour tiles are circles
+  static const double choiceTile = 12.0;
   static const double pill = 19.0;
   static const double field = 14.0;
   static const double badge = 10.0;
@@ -212,6 +216,8 @@ abstract final class PopTilt {
 
 abstract final class PopSize {
   static const double tapTarget = 48.0;
+  /// Icon and colour choice tiles
+  static const double choiceTile = 48.0;
   static const double button = 58.0;
   static const double iconButton = 46.0;
   static const double chip = 40.0;
@@ -251,6 +257,8 @@ abstract final class PopSize {
   /// Taller menus and select lists scroll
   static const double menuMaxHeight = 360.0;
   static const double iconNav = 22.0;
+  /// Icon inside a choice tile
+  static const double iconChoice = 22.0;
   static const double iconChip = 16.0;
   static const double iconTile = 26.0;
   static const double iconAdd = 28.0;

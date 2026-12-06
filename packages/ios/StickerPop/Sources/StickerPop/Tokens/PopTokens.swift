@@ -128,6 +128,8 @@ public enum PopTextSpecs {
 
 public enum PopSpace {
     public static let xs: CGFloat = 4.0
+    /// Between choice tiles, both ways
+    public static let choiceGap: CGFloat = 6.0
     public static let sm: CGFloat = 8.0
     public static let md: CGFloat = 12.0
     public static let lg: CGFloat = 16.0
@@ -160,6 +162,8 @@ public enum PopRadius {
     public static let button: CGFloat = 20.0
     public static let addButton: CGFloat = 20.0
     public static let tile: CGFloat = 18.0
+    /// Square (icon) choice tiles; colour tiles are circles
+    public static let choiceTile: CGFloat = 12.0
     public static let pill: CGFloat = 19.0
     public static let field: CGFloat = 14.0
     public static let badge: CGFloat = 10.0
@@ -200,6 +204,8 @@ public enum PopTilt {
 
 public enum PopSize {
     public static let tapTarget: CGFloat = 48.0
+    /// Icon and colour choice tiles
+    public static let choiceTile: CGFloat = 48.0
     public static let button: CGFloat = 58.0
     public static let iconButton: CGFloat = 46.0
     public static let chip: CGFloat = 40.0
@@ -239,6 +245,8 @@ public enum PopSize {
     /// Taller menus and select lists scroll
     public static let menuMaxHeight: CGFloat = 360.0
     public static let iconNav: CGFloat = 22.0
+    /// Icon inside a choice tile
+    public static let iconChoice: CGFloat = 22.0
     public static let iconChip: CGFloat = 16.0
     public static let iconTile: CGFloat = 26.0
     public static let iconAdd: CGFloat = 28.0

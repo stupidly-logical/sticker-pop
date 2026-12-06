@@ -109,6 +109,7 @@ jobs:
         run: xcodebuild -scheme StickerPop -destination 'generic/platform=iOS Simulator' build | xcbeautify || exit ${PIPESTATUS[0]}
       - name: Screenshot tests on an iPhone simulator (record the first time, verify after)
         run: |
+          set -o pipefail  # so a failing xcodebuild isn't hidden behind xcbeautify
           if [ ! -d packages/ios/StickerPop/Tests/StickerPopTests/__Snapshots__ ]; then export SNAPSHOT_RECORD=1; fi
           xcodebuild test -scheme StickerPop-Package \
             -destination 'platform=iOS Simulator,name=iPhone 16' \

@@ -14,3 +14,4 @@ local.properties
 _to_delete/
 /dist/
 packages/flutter/sticker_pop/test/qa/shots/
+.cache/

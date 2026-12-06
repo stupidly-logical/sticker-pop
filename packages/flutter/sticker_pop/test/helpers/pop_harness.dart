@@ -12,6 +12,10 @@ Future<void> loadPopFonts() async {
   final bricolage = FontLoader('packages/sticker_pop/BricolageGrotesque')
     ..addFont(_bytes('assets/fonts/BricolageGrotesque-Variable.ttf'));
   await bricolage.load();
+  for (final family in <String>['StickerPopIcons', 'StickerPopIconsOutline']) {
+    final loader = FontLoader('packages/sticker_pop/$family')..addFont(_bytes('assets/fonts/$family.ttf'));
+    await loader.load();
+  }
 
   final root = _flutterRoot();
   if (root != null) {

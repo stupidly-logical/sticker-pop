@@ -4,6 +4,7 @@ import tokens from './sp/tokens.mjs';
 import { components, groups } from './content/components.js';
 import { guidePages } from './content/guides.js';
 import { foundationPages } from './content/foundations.js';
+import * as icons from './sp/icons.mjs';
 import { otherPages } from './content/pages.js';
 import { esc, kebab, store, contrast } from './content/util.js';
 import { stabilizePopChips, wirePopDials, layoutPopDial, wirePopMenus, wirePopSelects, wirePopTopBars, wirePopSearch, wirePopDateTiles, mountPopCalendar, wirePopTabs, wirePopSliders, wirePopSteppers, wirePopKeypads, wirePopAvatars, wirePopTooltips, wirePopTagInputs, wirePopAttachments, wirePopPullToRefresh, renderPopPagination, renderPopPin } from './sp/behaviors.mjs';
@@ -203,7 +204,7 @@ function componentPage(c) {
   </div>`;
 }
 
-const ctx = { esc, kebab, tokens, codeBlock, contrast, components };
+const ctx = { esc, kebab, tokens, codeBlock, contrast, components, icons };
 const allPages = [...otherPages, ...foundationPages, ...guidePages];
 
 const menuBtn = document.querySelector('.menu-btn');

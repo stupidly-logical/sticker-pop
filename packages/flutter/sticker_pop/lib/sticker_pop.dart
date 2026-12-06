@@ -5,6 +5,7 @@
 library;
 
 export 'src/components/attachment.dart';
+export 'src/icons/pop_icons.g.dart';
 export 'src/components/avatar.dart';
 export 'src/components/badges_and_lists.dart';
 export 'src/components/banner.dart';

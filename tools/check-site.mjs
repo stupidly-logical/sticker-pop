@@ -8,10 +8,11 @@ import { foundationPages } from '../apps/site/content/foundations.js';
 import { guidePages } from '../apps/site/content/guides.js';
 import { otherPages } from '../apps/site/content/pages.js';
 import { esc, kebab, contrast } from '../apps/site/content/util.js';
+import * as icons from '../packages/web/src/icons.mjs';
 
 const errors = [];
 const codeBlock = (code) => Object.keys(code).join(',');
-const ctx = { esc, kebab, tokens, codeBlock, contrast, components };
+const ctx = { esc, kebab, tokens, codeBlock, contrast, components, icons };
 
 const ids = new Set();
 const html = [];

@@ -9,6 +9,9 @@ cd "$(dirname "$0")/.."
 echo "== tokens"
 node tools/build-tokens.mjs --check
 
+echo "== icons"
+python3 tools/build_icons.py --check
+
 echo "== versions"
 node tools/check-version.mjs
 

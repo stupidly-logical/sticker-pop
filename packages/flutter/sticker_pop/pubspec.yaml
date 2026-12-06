@@ -30,3 +30,10 @@ flutter:
     - family: BricolageGrotesque
       fonts:
         - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+    # Sticker Pop icons: Material Symbols Rounded, Apache-2.0 (tools/build_icons.py).
+    - family: StickerPopIcons
+      fonts:
+        - asset: assets/fonts/StickerPopIcons.ttf
+    - family: StickerPopIconsOutline
+      fonts:
+        - asset: assets/fonts/StickerPopIconsOutline.ttf

@@ -150,6 +150,7 @@ public struct PopChip: View {
     let selected: Bool
     var fill: Color = PopColors.yellow
     var systemImage: String?
+    var icon: PopIcon?
     var onRemove: (() -> Void)?
     let action: () -> Void
     @Environment(\.isEnabled) private var enabled
@@ -164,10 +165,22 @@ public struct PopChip: View {
         self.action = action
     }
 
+    /// A chip with a Sticker Pop icon (16, ink) before its label.
+    public init(_ label: String, selected: Bool, fill: Color = PopColors.yellow, icon: PopIcon?,
+                onRemove: (() -> Void)? = nil, action: @escaping () -> Void) {
+        self.label = label
+        self.selected = selected
+        self.fill = fill
+        self.icon = icon
+        self.onRemove = onRemove
+        self.action = action
+    }
+
     public var body: some View {
         let fg = enabled ? PopColors.ink : PopColors.inkMuted
         HStack(spacing: 6) {
-            if let systemImage { Image(systemName: systemImage).font(.system(size: 13, weight: .bold)).foregroundStyle(fg) }
+            if let icon { PopIconView(icon, size: PopSize.iconChip, color: fg) }
+            else if let systemImage { Image(systemName: systemImage).font(.system(size: 13, weight: .bold)).foregroundStyle(fg) }
             // The label reserves the width of its bold (selected) form, so the
             // chip is the same size selected or not and neighbours never move.
             ZStack {

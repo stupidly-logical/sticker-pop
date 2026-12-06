@@ -11,6 +11,8 @@ All four libraries share one version.
   temples. The docs site has an Icons page.
 - Choice tiles on all four platforms: `PopIconPicker` and `PopColorPicker` (built on
   `PopChoiceTiles`) for picking one icon or colour, like in a category editor.
+- Chip group on all four platforms: `PopChipGroup` folds to two rows (eight chips at
+  most) with "More (N)" and "Fewer", keeping the picked chip visible.
 
 ## 0.1.2 (2026-12-02)
 

@@ -103,6 +103,7 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
     var chip by remember { mutableStateOf("Food") }
     var pickColor by remember { mutableStateOf("mint") }
     var pickIcon by remember { mutableStateOf<String?>("paw") }
+    var groupPick by remember { mutableStateOf("Pets") }
     var switchOn by remember { mutableStateOf(true) }
     var nav by remember { mutableIntStateOf(0) }
     val tags = remember { mutableStateListOf("Office", "Trip") }
@@ -247,6 +248,14 @@ fun PopGallery(onOpenHome: () -> Unit = {}) {
                         PopFieldRow("Paid to") { PopText("Chai Point", PopTextSpecs.rowTitle) }
                         PopFieldRow("Account", showChevron = true, divider = false, onClick = {}) { PopText("HDFC ·· 4821", PopTextSpecs.rowTitle) }
                     }
+                }
+
+                Section("Chip group") {
+                    PopChipGroup(
+                        listOf("Food", "Groceries", "Transport", "Rent", "Bills", "Shopping", "Health", "Travel", "Pets", "Gifts", "Education", "Other"),
+                        groupPick, { groupPick = it }, { it },
+                        trailing = { PopChip("New", false, {}, icon = dev.stickerpop.icons.PopIcons.Add) },
+                    )
                 }
 
                 Section("Choice tiles") {

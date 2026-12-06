@@ -19,6 +19,7 @@ class _PopGalleryState extends State<PopGallery> {
   String _chip = 'Food';
   String _pickColor = 'mint';
   String? _pickIcon = 'paw';
+  String _groupPick = 'Pets';
   bool _switch = true;
   int _nav = 0;
   final Set<String> _tags = <String>{'Office', 'Trip'};
@@ -392,6 +393,19 @@ class _PopGalleryState extends State<PopGallery> {
                         ),
                       ],
                     ),
+                  ),
+                ],
+              ),
+
+              _Section(
+                'Chip group',
+                children: <Widget>[
+                  PopChipGroup<String>(
+                    values: const <String>['Food', 'Groceries', 'Transport', 'Rent', 'Bills', 'Shopping', 'Health', 'Travel', 'Pets', 'Gifts', 'Education', 'Other'],
+                    selected: _groupPick,
+                    labelOf: (v) => v,
+                    onSelected: (v) => setState(() => _groupPick = v),
+                    trailing: PopChip(label: 'New', selected: false, icon: PopIcons.add, onTap: () {}),
                   ),
                 ],
               ),

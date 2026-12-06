@@ -80,7 +80,7 @@ jobs:
         with: { packages: 'platform-tools' }
       - uses: gradle/actions/setup-gradle@v5
       - name: Compile, unit tests (shared formatting cases)
-        run: ./gradlew :stickerpop:compileDebugKotlin :stickerpop:testDebugUnitTest --tests 'dev.stickerpop.PopFormatTest'
+        run: ./gradlew :stickerpop:compileDebugKotlin :stickerpop:testDebugUnitTest --tests 'dev.stickerpop.PopFormatTest' --tests 'dev.stickerpop.ChipFoldTest'
       - name: Screenshot tests (record the first time, verify after)
         run: |
           if [ -d stickerpop/src/test/snapshots/images ]; then

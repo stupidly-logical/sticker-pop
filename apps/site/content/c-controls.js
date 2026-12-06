@@ -52,6 +52,20 @@ export const controls = [
     a11y: 'The label is required by the API in every library: icon-only controls must be named.',
   },
   {
+    id: 'chip-group', name: 'Chip group', group: 'Selection', platforms: ALL,
+    summary: 'A row of choice chips that starts short: as many as fit in two rows (eight at most) and a "More (N)" chip saying how many are hidden. "More" shows every chip in the same order, then "Fewer". The picked chip is always visible, and picking never reorders anything, so nothing jumps under the finger.',
+    states: [{ label: 'Folded (try More, then Fewer)', wide: true, html: '<div class="full" data-chip-group="Food"></div>' }, { label: 'Picked chip beyond the fold takes the last place', html: '<div class="full" style="max-width:340px" data-chip-group="Education"></div>' }],
+    code: {
+      flutter: "PopChipGroup<String>(\n  values: categories,                      // the app's order, e.g. most used first\n  selected: picked,\n  labelOf: (c) => c,\n  onSelected: (c) => setState(() => picked = c),\n  trailing: PopChip(label: 'New', selected: false, icon: PopIcons.add, onTap: addCategory),\n)",
+      compose: 'PopChipGroup(\n    categories, picked, { picked = it }, { it },\n    trailing = { PopChip("New", false, ::addCategory, icon = PopIcons.Add) },\n)',
+      swift: 'PopChipGroup(categories, selection: $picked, label: { $0 })\n    .trailing { PopChip("New", selected: false, icon: .add) { addCategory() } }',
+      html: "<div id=\"categories\"></div>\n\n<script type=\"module\">\n  import { renderPopChipGroup } from '@sticker-pop/web/behaviors.mjs';\n  renderPopChipGroup(document.getElementById('categories'), {\n    values: categories, selected: 'Food', label: 'Category',\n    trailing: { label: 'New', icon: 'add', onClick: addCategory },\n    onSelect: (c) => save(c),\n  });\n</script>",
+    },
+    spec: [['Closed', 'as many chips as fit in two rows, eight at most, then "More (N)" with the expand-more icon; no "More" when everything fits'], ['Open', 'every chip, then the optional action chip (like "New"), then "Fewer" with the expand-less icon'], ['Picked chip', 'always visible: closed, it takes the last place if it isn\'t among the first'], ['Order', 'the app\'s, kept as given; picking never reorders'], ['Spacing', '8 between chips and rows']],
+    rules: ['"More (N)" and "Fewer" can be translated; keep the number in "More".', 'Fitting uses the chips\' real widths, so long labels and large text fold correctly.'],
+    a11y: 'Chips are buttons with a selected state; "More (N)" and "Fewer" are buttons too. After "More", focus moves to the first chip that was hidden; after "Fewer", back to "More".',
+  },
+  {
     id: 'choice-tiles', name: 'Choice tiles', group: 'Selection', platforms: ALL,
     summary: 'A grid of small tiles for picking one icon or one colour, like when someone makes their own category. Icon tiles are rounded squares; colour tiles are circles. The picked icon tile fills with the colour picked alongside, so the preview matches; the picked colour shows a tick.',
     states: [{ label: 'Pick a colour, then an icon', wide: true, html: '<div class="full" data-choice-demo style="display:grid;gap:16px"><div data-colors></div><div data-icons></div></div>' }],

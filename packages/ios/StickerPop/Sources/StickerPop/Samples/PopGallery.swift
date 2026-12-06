@@ -56,6 +56,7 @@ public struct PopGallery: View {
     @State private var paidFrom: String? = nil
     @State private var pickColor: String? = "mint"
     @State private var pickIcon: String? = "paw"
+    @State private var groupPick: String? = "Pets"
     @State private var transfers = true
     @State private var query = ""
     @State private var tab = 0
@@ -198,6 +199,12 @@ public struct PopGallery: View {
                             PopFieldRow("Account", showChevron: true, divider: false, action: {}) { PopText("HDFC ·· 4821", PopTextSpecs.rowTitle) }
                         }
                     }
+                }
+
+                GallerySection(title: "Chip group") {
+                    PopChipGroup(["Food", "Groceries", "Transport", "Rent", "Bills", "Shopping", "Health", "Travel", "Pets", "Gifts", "Education", "Other"],
+                                 selection: $groupPick, label: { $0 })
+                        .trailing { PopChip("New", selected: false, icon: .add) {} }
                 }
 
                 GallerySection(title: "Choice tiles") {

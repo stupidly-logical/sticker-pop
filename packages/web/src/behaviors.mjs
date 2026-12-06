@@ -1,7 +1,7 @@
 // Sticker Pop behaviours for the web: the interactive parts that CSS alone
 // can't do. No dependencies; works with the markup in components.css.
 import tokens from './tokens.mjs';
-import { popInitials, popAvatarColor, popPageItems } from './format.mjs';
+import { popInitials, popAvatarColor, popPageItems, popFoldChips } from './format.mjs';
 import { popPickerSet, popIconSymbol, popIconLabel } from './icons.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1098,4 +1098,91 @@ export function renderPopColorPicker(el, { selected = null, colors = popBrights,
     contentOf: (_, picked) => (picked ? '<span class="sp-icon" aria-hidden="true">check</span>' : ''),
     fillOf: (n) => byName.get(n).color,
   });
+}
+
+// ---------------------------------------------------------------------------
+// Chip group (folds to two rows with "More (N)")
+
+/**
+ * Renders a single-choice chip group into `el` that starts folded: as many
+ * chips as fit in two rows (eight at most) and "More (N)". "More" opens every
+ * chip in the same order, then the optional `trailing` action chip and
+ * "Fewer". The picked chip is always visible. `values` are strings or
+ * `{ value, label, icon, color }` (`icon`: a Material Symbols name; `color`: a
+ * CSS colour for the picked fill). Chips are measured as laid out and the
+ * group re-folds when its width changes. Calls `onSelect(value)`; returns
+ * `{ get value, set(value), get open }`.
+ */
+export function renderPopChipGroup(el, {
+  values, selected = null, onSelect = () => {}, trailing = null, label = '',
+  maxRows = 2, maxClosed = 8, moreLabel = (n) => `More (${n})`, fewerLabel = 'Fewer',
+} = {}) {
+  const items = values.map((v) => (typeof v === 'string' ? { value: v, label: v } : { label: v.value, ...v }));
+  let current = selected;
+  let open = false;
+  el.classList.add('sp-chip-group');
+  el.setAttribute('role', 'group');
+  if (label) el.setAttribute('aria-label', label);
+  const chipHtml = ({ text, icon = null, pressed = false, color = null, attrs = '' }) => `<button type="button" class="sp-chip"${pressed === null ? '' : ` aria-pressed="${pressed}"`}${color ? ` style="--sp-chip-fill:${color}"` : ''} ${attrs}>${icon ? `<span class="sp-icon" aria-hidden="true">${icon}</span>` : ''}<span class="sp-chip__label" data-label="${escHtml(text)}">${escHtml(text)}</span></button>`;
+  const itemHtml = (it, i) => chipHtml({ text: it.label, icon: it.icon, pressed: it.value === current, color: it.color, attrs: `data-index="${i}"` });
+
+  const measure = (html) => {
+    const box = document.createElement('div');
+    box.className = 'sp-chip-group__measure';
+    box.innerHTML = html;
+    el.append(box);
+    const widths = [...box.children].map((c) => c.getBoundingClientRect().width);
+    box.remove();
+    return widths;
+  };
+  let lastWidth = 0;
+  const render = (focus) => {
+    const available = el.clientWidth;
+    lastWidth = available;
+    const widths = measure(items.map(itemHtml).join(''));
+    const moreCache = new Map();
+    const moreWidth = (n) => {
+      if (!moreCache.has(n)) moreCache.set(n, measure(chipHtml({ text: moreLabel(n), icon: 'expand_more', pressed: null }))[0]);
+      return moreCache.get(n);
+    };
+    const index = items.findIndex((it) => it.value === current);
+    const fold = popFoldChips({ widths, moreWidth, maxWidth: available, selectedIndex: index < 0 ? null : index, maxRows, maxClosed });
+    const folding = fold.hidden > 0;
+    let html = '';
+    if (folding && !open) {
+      html = fold.shown.map((i) => itemHtml(items[i], i)).join('')
+        + chipHtml({ text: moreLabel(fold.hidden), icon: 'expand_more', pressed: null, attrs: 'data-more aria-expanded="false"' });
+    } else {
+      html = items.map(itemHtml).join('');
+      if (trailing && (open || !folding)) html += chipHtml({ text: trailing.label, icon: trailing.icon, pressed: null, attrs: 'data-trailing' });
+      if (folding && open) html += chipHtml({ text: fewerLabel, icon: 'expand_less', pressed: null, attrs: 'data-fewer aria-expanded="true"' });
+    }
+    el.innerHTML = html;
+    if (focus) el.querySelector(focus)?.focus();
+    return fold;
+  };
+  el.addEventListener('click', (e) => {
+    const chip = e.target.closest('.sp-chip');
+    if (!chip) return;
+    if (chip.hasAttribute('data-more')) {
+      const before = el.querySelectorAll('[data-index]').length;
+      open = true;
+      render(`[data-index]:nth-child(${before + 1})`);
+    } else if (chip.hasAttribute('data-fewer')) {
+      open = false;
+      render('[data-more]');
+    } else if (chip.hasAttribute('data-trailing')) {
+      trailing?.onClick?.();
+    } else {
+      const it = items[Number(chip.dataset.index)];
+      current = it.value;
+      render(`[data-index="${chip.dataset.index}"]`);
+      onSelect(it.value);
+    }
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { if (el.clientWidth !== lastWidth) render(); }).observe(el);
+  }
+  render();
+  return { get value() { return current; }, set(v) { current = v; render(); }, get open() { return open; } };
 }

@@ -905,6 +905,71 @@ void main() {
     });
   });
 
+  group('PopChipGroup', () {
+    const names = <String>['Food', 'Groceries', 'Transport', 'Rent', 'Bills', 'Shopping', 'Health', 'Travel', 'Pets', 'Gifts', 'Education', 'Other'];
+
+    test('popFoldChips: everything that fits shows without More; the picked chip takes the last place', () {
+      final all = popFoldChips(widths: const <double>[60, 60, 60], moreWidth: (_) => 90, maxWidth: 320);
+      expect(all.hidden, 0);
+      expect(all.shown, <int>[0, 1, 2]);
+      final widths = List<double>.filled(12, 70);
+      final fold = popFoldChips(widths: widths, moreWidth: (_) => 100, maxWidth: 320, selectedIndex: 10);
+      // 320 wide: 4 chips of 70 per row (70*4 + 8*3 = 304); the second row holds 2 and More (100).
+      expect(fold.shown, <int>[0, 1, 2, 3, 4, 10]);
+      expect(fold.hidden, 6);
+      final capped = popFoldChips(widths: List<double>.filled(20, 20), moreWidth: (_) => 40, maxWidth: 400);
+      expect(capped.shown.length, 8, reason: 'eight at most');
+    });
+
+    testWidgets('the measured width matches the real chip at 100% and 200% text', (tester) async {
+      for (final scale in <double>[1, 2]) {
+        for (final label in <String>['Food', 'Groceries', 'More (12)']) {
+          await pumpPop(tester, MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: Center(child: PopChip(label: label, selected: false, icon: label.startsWith('More') ? PopIcons.expandMore : null, onTap: () {})),
+          ));
+          final real = tester.getSize(find.byType(PopChip)).width;
+          final measured = popChipWidth(label, hasIcon: label.startsWith('More'), textScaler: TextScaler.linear(scale));
+          expect(measured, inInclusiveRange(real, real + 1), reason: '$label at $scale×');
+        }
+      }
+    });
+
+    testWidgets('folds to two rows with More (N), keeps the pick visible, opens and closes', (tester) async {
+      var picked = 'Education';
+      await pumpPop(tester, onPaper(StatefulBuilder(
+        builder: (context, setState) => PopChipGroup<String>(
+          values: names,
+          selected: picked,
+          labelOf: (v) => v,
+          onSelected: (v) => setState(() => picked = v),
+          trailing: PopChip(label: 'New', selected: false, icon: PopIcons.add, onTap: () {}),
+        ),
+      )), size: const Size(360, 700));
+      final more = find.byKey(const ValueKey<String>('pop-chip-group-more'));
+      expect(more, findsOneWidget);
+      bool showing(String label) => find.byWidgetPredicate((w) => w is PopChip && w.label == label).evaluate().isNotEmpty;
+      expect(showing('Education'), isTrue, reason: 'the picked chip is always visible');
+      expect(showing('New'), isFalse);
+      final shown = find.byType(PopChip).evaluate().length - 1;
+      final hidden = int.parse(RegExp(r'\d+').firstMatch(tester.widget<PopChip>(more).label)!.group(0)!);
+      expect(shown + hidden, names.length);
+      expect(shown, lessThanOrEqualTo(8));
+      final tops = find.byType(PopChip).evaluate().map((e) => tester.getTopLeft(find.byWidget(e.widget)).dy).toSet();
+      expect(tops.length, lessThanOrEqualTo(2), reason: 'two rows');
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      for (final n in names) {
+        expect(showing(n), isTrue);
+      }
+      expect(showing('New'), isTrue);
+      await tester.tap(find.byKey(const ValueKey<String>('pop-chip-group-fewer')));
+      await tester.pumpAndSettle();
+      expect(more, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('Tilt guard', () {
     test('cards reject tilt beyond ±3°', () {
       expect(() => StickerCard(tiltDegrees: 4, child: const SizedBox()), throwsAssertionError);

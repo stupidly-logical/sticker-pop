@@ -460,6 +460,26 @@
       ]
     },
     {
+      "id": "chip-group",
+      "flutter": [
+        "PopChipGroup",
+        "popFoldChips"
+      ],
+      "compose": [
+        "PopChipGroup",
+        "popFoldChips"
+      ],
+      "swiftui": [
+        "PopChipGroup",
+        "popFoldChips"
+      ],
+      "web": [
+        ".sp-chip-group",
+        "renderPopChipGroup()",
+        "popFoldChips()"
+      ]
+    },
+    {
       "id": "choice-tiles",
       "flutter": [
         "PopChoiceTiles",

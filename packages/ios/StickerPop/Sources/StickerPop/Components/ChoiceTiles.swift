@@ -52,7 +52,9 @@ public struct PopChoiceTiles<Value: Hashable, Content: View>: View {
     }
 
     private func tile<S: InsettableShape>(_ tileShape: S, value: Value, picked: Bool) -> some View {
-        content(value, picked)
+        // Color.clear keeps the tile when the content is empty (an unpicked
+        // colour); without it SwiftUI drops the tile and its fill entirely.
+        ZStack { Color.clear; content(value, picked) }
             .frame(width: PopSize.choiceTile, height: PopSize.choiceTile)
             .background(tileShape.fill(fill(value, picked)))
             .overlay(tileShape.strokeBorder(PopColors.ink, lineWidth: picked ? PopBorder.regular : PopBorder.thin))

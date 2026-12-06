@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../foundation/sticker_surface.dart';
 import '../format/pop_format.dart';
+import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -53,7 +54,7 @@ class PopDateTiles extends StatelessWidget {
           ],
           if (onMore != null) ...<Widget>[
             const SizedBox(width: PopSpace.sm),
-            _DateTile(icon: Icons.calendar_month_rounded, selected: false, semanticLabel: moreLabel, onTap: onMore!),
+            _DateTile(icon: PopIcons.calendarMonth, selected: false, semanticLabel: moreLabel, onTap: onMore!),
           ],
         ],
       ),
@@ -186,9 +187,9 @@ class _PopCalendarState extends State<PopCalendar> {
                 child: PopText('${_months[_month.month - 1]} ${_month.year}', spec: PopTextSpecs.sectionHeading),
               ),
             ),
-            PopIconButton(icon: Icons.chevron_left_rounded, label: 'Previous month', onTap: canPrev ? () => setState(() => _month = prev) : null),
+            PopIconButton(icon: PopIcons.chevronLeft, label: 'Previous month', onTap: canPrev ? () => setState(() => _month = prev) : null),
             const SizedBox(width: PopSpace.sm),
-            PopIconButton(icon: Icons.chevron_right_rounded, label: 'Next month', onTap: canNext ? () => setState(() => _month = next) : null),
+            PopIconButton(icon: PopIcons.chevronRight, label: 'Next month', onTap: canNext ? () => setState(() => _month = next) : null),
           ],
         ),
         const SizedBox(height: PopSpace.md),

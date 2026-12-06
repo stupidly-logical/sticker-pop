@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -35,12 +36,12 @@ class PopPagination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final prev = PopIconButton(
-      icon: Icons.chevron_left_rounded,
+      icon: PopIcons.chevronLeft,
       label: 'Previous page',
       onTap: page > 1 ? () => onChanged(page - 1) : null,
     );
     final next = PopIconButton(
-      icon: Icons.chevron_right_rounded,
+      icon: PopIcons.chevronRight,
       label: 'Next page',
       onTap: page < count ? () => onChanged(page + 1) : null,
     );

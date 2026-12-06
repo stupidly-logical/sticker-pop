@@ -14,9 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cancel
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.popTextStyle
 import dev.stickerpop.sticker
 import dev.stickerpop.tokens.PopBorder
@@ -65,7 +63,7 @@ fun PopSearchField(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(PopSpace.sm),
         ) {
-            PopIcon(Icons.Rounded.Search, PopSize.iconNav)
+            PopIcon(PopIcons.Search, PopSize.iconNav)
             Box(Modifier.weight(1f)) {
                 if (value.isEmpty()) PopText(hint, PopTextSpecs.inputHint, maxLines = 1)
                 BasicTextField(
@@ -86,7 +84,7 @@ fun PopSearchField(
                         .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) { onValueChange("") }
                         .semantics { contentDescription = "Clear search" },
                     contentAlignment = Alignment.Center,
-                ) { PopIcon(Icons.Rounded.Cancel, 20.dp) }
+                ) { PopIcon(PopIcons.Cancel, 20.dp) }
             }
         }
         if (onCancel != null) PopTextButton(cancelLabel, onCancel)

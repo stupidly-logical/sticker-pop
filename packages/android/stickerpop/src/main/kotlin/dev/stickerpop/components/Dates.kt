@@ -17,10 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +33,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.sticker
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
@@ -74,7 +71,7 @@ fun PopDateTiles(
                 PopText("${d.dayOfMonth}", PopTextSpecs.sectionHeading)
             }
         }
-        if (onMore != null) DateTile(false, moreLabel, onMore) { PopIcon(Icons.Rounded.CalendarMonth, PopSize.iconTile) }
+        if (onMore != null) DateTile(false, moreLabel, onMore) { PopIcon(PopIcons.CalendarMonth, PopSize.iconTile) }
     }
 }
 
@@ -152,9 +149,9 @@ private fun CalendarImpl(
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PopSpace.sm)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PopSpace.sm)) {
             PopText("${months[month.monthValue - 1]} ${month.year}", PopTextSpecs.sectionHeading, Modifier.weight(1f).semantics { heading() })
-            PopIconButton(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Previous month", onClick = { month = month.minusMonths(1) },
+            PopIconButton(PopIcons.ChevronLeft, "Previous month", onClick = { month = month.minusMonths(1) },
                 enabled = firstDate == null || month.minusMonths(1).atEndOfMonth() >= firstDate)
-            PopIconButton(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Next month", onClick = { month = month.plusMonths(1) },
+            PopIconButton(PopIcons.ChevronRight, "Next month", onClick = { month = month.plusMonths(1) },
                 enabled = lastDate == null || month.plusMonths(1).atDay(1) <= lastDate)
         }
         Row(Modifier.fillMaxWidth()) {

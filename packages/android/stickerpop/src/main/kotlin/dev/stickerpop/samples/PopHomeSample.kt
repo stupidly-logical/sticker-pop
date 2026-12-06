@@ -14,23 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.DocumentScanner
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.Keyboard
-import androidx.compose.material.icons.rounded.LocalCafe
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.Savings
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.ShoppingBag
-import androidx.compose.material.icons.rounded.ShoppingCart
-import androidx.compose.material.icons.rounded.Work
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,6 +28,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.stickerpop.PaperBackground
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.popContentWidth
 import dev.stickerpop.components.CategoryDot
 import dev.stickerpop.components.PopAmountField
@@ -89,17 +73,17 @@ data class SampleTransaction(
 
 /** The sample's own categories. Mapping data to icons and colours is an app's job. */
 private val categories: Map<String, Pair<ImageVector, Color>> = mapOf(
-    "food" to (Icons.Rounded.LocalCafe to PopColors.orange),
-    "groceries" to (Icons.Rounded.ShoppingCart to PopColors.mint),
-    "transport" to (Icons.Rounded.DirectionsCar to PopColors.blue),
-    "bills" to (Icons.Rounded.Bolt to PopColors.lilac),
-    "shopping" to (Icons.Rounded.ShoppingBag to PopColors.pink),
-    "salary" to (Icons.Rounded.Work to PopColors.mint),
+    "food" to (PopIcons.LocalCafe to PopColors.orange),
+    "groceries" to (PopIcons.ShoppingCart to PopColors.mint),
+    "transport" to (PopIcons.DirectionsCar to PopColors.blue),
+    "bills" to (PopIcons.Bolt to PopColors.lilac),
+    "shopping" to (PopIcons.ShoppingBag to PopColors.pink),
+    "salary" to (PopIcons.Work to PopColors.mint),
 )
 
 @Composable
 private fun Dot(category: String) {
-    val (icon, color) = categories[category] ?: (Icons.Rounded.MoreHoriz to PopColors.white)
+    val (icon, color) = categories[category] ?: (PopIcons.MoreHoriz to PopColors.white)
     CategoryDot(icon, color)
 }
 
@@ -145,7 +129,7 @@ fun PopHomeSample(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         PopText("Home", PopTextSpecs.screenTitle, Modifier.weight(1f).semantics { heading() })
-                        PopIconButton(Icons.Rounded.Settings, "Settings", { snack.show("Settings opens here") })
+                        PopIconButton(PopIcons.Settings, "Settings", { snack.show("Settings opens here") })
                     }
                     StickerHeroCard(tilt = PopTilt.hero, onClick = { snack.show("Month details open here") }) {
                         // Wraps instead of squeezing the label when space is tight.
@@ -170,9 +154,9 @@ fun PopHomeSample(
                     Spacer(Modifier.height(PopSpace.sm))
                     PopQuickAddRow(
                         listOf(
-                            PopQuickAddTile("Type it", Icons.Rounded.Keyboard, PopColors.white, -1.5f) { adding = true },
-                            PopQuickAddTile("Say it", Icons.Rounded.Mic, PopColors.pink, 1.5f) { snack.show("Say it opens here") },
-                            PopQuickAddTile("Scan it", Icons.Rounded.DocumentScanner, PopColors.mint, -1f) { snack.show("Scan it opens here") },
+                            PopQuickAddTile("Type it", PopIcons.Keyboard, PopColors.white, -1.5f) { adding = true },
+                            PopQuickAddTile("Say it", PopIcons.Mic, PopColors.pink, 1.5f) { snack.show("Say it opens here") },
+                            PopQuickAddTile("Scan it", PopIcons.DocumentScanner, PopColors.mint, -1f) { snack.show("Scan it opens here") },
                         ),
                     )
                     Spacer(Modifier.height(PopSpace.sm))
@@ -204,10 +188,10 @@ fun PopHomeSample(
             }
             PopNavBar(
                 items = listOf(
-                    PopNavItem(Icons.Rounded.Home, "Home"),
-                    PopNavItem(Icons.AutoMirrored.Rounded.ReceiptLong, "Activity"),
-                    PopNavItem(Icons.Rounded.Insights, "Insights"),
-                    PopNavItem(Icons.Rounded.Savings, "Wealth"),
+                    PopNavItem(PopIcons.Home, "Home"),
+                    PopNavItem(PopIcons.ReceiptLong, "Activity"),
+                    PopNavItem(PopIcons.Insights, "Insights"),
+                    PopNavItem(PopIcons.Savings, "Wealth"),
                 ),
                 selected = tab,
                 onSelect = { tab = it },
@@ -230,7 +214,7 @@ private fun AddSheet(onClose: () -> Unit, onSaved: () -> Unit) {
     PopBottomSheet(onDismiss = onClose) {
         PopSheet(
             title = "Add a transaction",
-            trailing = { PopIconButton(Icons.Rounded.Close, "Close", onClose) },
+            trailing = { PopIconButton(PopIcons.Close, "Close", onClose) },
             error = error,
             primaryLabel = "Save",
             onPrimary = {

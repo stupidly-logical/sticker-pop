@@ -132,7 +132,7 @@ public struct PopSelect<Value: Hashable>: View {
             Button(action: open) {
                 HStack(spacing: PopSpace.sm) {
                     if let image = selected?.systemImage {
-                        Image(systemName: image).font(.system(size: PopSize.iconNav * 0.8, weight: .bold)).foregroundStyle(tint)
+                        PopSymbol(image, size: PopSize.iconNav * 0.8).foregroundStyle(tint)
                     }
                     if let selected {
                         PopText(selected.label, PopTextSpecs.input, color: tint).lineLimit(1)
@@ -140,7 +140,7 @@ public struct PopSelect<Value: Hashable>: View {
                         PopText(hint, PopTextSpecs.inputHint).lineLimit(1)
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.down").font(.system(size: 15, weight: .bold)).foregroundStyle(tint)
+                    PopSymbol("chevron.down", size: 15).foregroundStyle(tint)
                 }
                 .padding(.horizontal, PopSpace.md)
                 .padding(.vertical, 10)
@@ -221,7 +221,7 @@ public struct PopOptionRow: View {
         Button(action: action) {
             HStack(spacing: PopSpace.md) {
                 if let systemImage {
-                    Image(systemName: systemImage).font(.system(size: PopSize.iconNav * 0.8, weight: .bold)).foregroundStyle(PopColors.ink)
+                    PopSymbol(systemImage, size: PopSize.iconNav * 0.8).foregroundStyle(PopColors.ink)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     PopText(label, selected ? PopTextSpecs.rowTitle : PopTextSpecs.input)
@@ -229,7 +229,7 @@ public struct PopOptionRow: View {
                 }
                 Spacer(minLength: 0)
                 if selected {
-                    Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(PopColors.ink)
+                    PopSymbol("checkmark", size: 15).foregroundStyle(PopColors.ink)
                 }
             }
             .padding(.horizontal, PopSpace.lg)
@@ -389,7 +389,7 @@ public struct PopMenuPanel: View {
                     } label: {
                         HStack(spacing: PopSpace.md) {
                             if let image = item.systemImage {
-                                Image(systemName: image).font(.system(size: PopSize.iconNav * 0.8, weight: .bold))
+                                PopSymbol(image, size: PopSize.iconNav * 0.8)
                             }
                             PopText(item.label, item.destructive ? PopTextSpecs.tileLabel : PopTextSpecs.menuItem,
                                     color: item.enabled ? PopColors.ink : PopColors.inkMuted)

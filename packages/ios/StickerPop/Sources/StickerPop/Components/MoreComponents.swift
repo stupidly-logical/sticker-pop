@@ -24,7 +24,7 @@ public struct PopHintCard<Action: View>: View {
         StickerCard(fill: fill) {
             HStack(alignment: .top, spacing: PopSpace.md) {
                 if let systemImage {
-                    Image(systemName: systemImage).font(.system(size: 18, weight: .bold)).foregroundStyle(PopColors.ink)
+                    PopSymbol(systemImage, size: 18).foregroundStyle(PopColors.ink)
                 }
                 VStack(alignment: .leading, spacing: PopSpace.xs) {
                     if let title { PopText(title, PopTextSpecs.rowTitle) }
@@ -141,7 +141,7 @@ public struct PopFieldRow<Content: View>: View {
             PopText(label, PopTextSpecs.fieldLabel).frame(width: PopSize.fieldLabelColumn, alignment: .leading)
             content.frame(maxWidth: .infinity, alignment: .leading)
             if showChevron {
-                Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).foregroundStyle(PopColors.ink)
+                PopSymbol("chevron.right", size: 15).foregroundStyle(PopColors.ink)
             }
         }
         .padding(.horizontal, 14).padding(.vertical, 6)

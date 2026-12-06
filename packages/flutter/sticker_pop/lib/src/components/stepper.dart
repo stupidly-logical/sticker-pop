@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -41,12 +42,12 @@ class PopStepper extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          ExcludeSemantics(child: PopIconButton(icon: Icons.remove_rounded, label: 'Less', onTap: canDown ? () => onChanged!(value - step) : null)),
+          ExcludeSemantics(child: PopIconButton(icon: PopIcons.remove, label: 'Less', onTap: canDown ? () => onChanged!(value - step) : null)),
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 48),
             child: ExcludeSemantics(child: PopText('$value', spec: PopTextSpecs.sectionHeading, textAlign: TextAlign.center)),
           ),
-          ExcludeSemantics(child: PopIconButton(icon: Icons.add_rounded, label: 'More', onTap: canUp ? () => onChanged!(value + step) : null)),
+          ExcludeSemantics(child: PopIconButton(icon: PopIcons.add, label: 'More', onTap: canUp ? () => onChanged!(value + step) : null)),
         ],
       ),
     );

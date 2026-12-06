@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +23,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.popTextStyle
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
@@ -102,7 +101,7 @@ fun PopFieldRow(
         ) {
             PopText(label, PopTextSpecs.fieldLabel, Modifier.width(PopSize.fieldLabelColumn))
             Box(Modifier.weight(1f)) { content() }
-            if (showChevron) PopIcon(Icons.Rounded.ChevronRight, PopSize.iconNav)
+            if (showChevron) PopIcon(PopIcons.ChevronRight, PopSize.iconNav)
         }
         if (divider) Spacer(Modifier.fillMaxWidth().height(PopBorder.divider).background(PopColors.divider))
     }

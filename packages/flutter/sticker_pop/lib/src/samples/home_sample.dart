@@ -5,16 +5,16 @@ import '../../sticker_pop.dart';
 /// The sample's own categories. Mapping data to icons and colours is an
 /// app's job, not the design system's.
 const Map<String, (IconData, Color)> _categories = <String, (IconData, Color)>{
-  'food': (Icons.local_cafe_rounded, PopColors.orange),
-  'groceries': (Icons.shopping_cart_rounded, PopColors.mint),
-  'transport': (Icons.directions_car_rounded, PopColors.blue),
-  'bills': (Icons.bolt_rounded, PopColors.lilac),
-  'shopping': (Icons.shopping_bag_rounded, PopColors.pink),
-  'salary': (Icons.work_rounded, PopColors.mint),
+  'food': (PopIcons.localCafe, PopColors.orange),
+  'groceries': (PopIcons.shoppingCart, PopColors.mint),
+  'transport': (PopIcons.directionsCar, PopColors.blue),
+  'bills': (PopIcons.bolt, PopColors.lilac),
+  'shopping': (PopIcons.shoppingBag, PopColors.pink),
+  'salary': (PopIcons.work, PopColors.mint),
 };
 
 Widget _dot(String category) {
-  final (icon, color) = _categories[category] ?? (Icons.more_horiz_rounded, PopColors.white);
+  final (icon, color) = _categories[category] ?? (PopIcons.moreHoriz, PopColors.white);
   return CategoryDot(icon: icon, color: color);
 }
 
@@ -106,10 +106,10 @@ class _PopHomeSampleState extends State<PopHomeSample> {
   int _tab = 0;
 
   static const List<PopNavItem> _items = <PopNavItem>[
-    PopNavItem(icon: Icons.home_outlined, selectedIcon: Icons.home_rounded, label: 'Home'),
-    PopNavItem(icon: Icons.receipt_long_outlined, selectedIcon: Icons.receipt_long_rounded, label: 'Activity'),
-    PopNavItem(icon: Icons.insights_rounded, label: 'Insights'),
-    PopNavItem(icon: Icons.savings_outlined, selectedIcon: Icons.savings_rounded, label: 'Wealth'),
+    PopNavItem(icon: PopIcons.homeOutline, selectedIcon: PopIcons.home, label: 'Home'),
+    PopNavItem(icon: PopIcons.receiptLongOutline, selectedIcon: PopIcons.receiptLong, label: 'Activity'),
+    PopNavItem(icon: PopIcons.insights, label: 'Insights'),
+    PopNavItem(icon: PopIcons.savingsOutline, selectedIcon: PopIcons.savings, label: 'Wealth'),
   ];
 
   @override
@@ -138,7 +138,7 @@ class _PopHomeSampleState extends State<PopHomeSample> {
                     ),
                   ),
                   PopIconButton(
-                    icon: Icons.settings_rounded,
+                    icon: PopIcons.settings,
                     label: 'Settings',
                     onTap: () => snack('Settings'),
                   ),
@@ -196,7 +196,7 @@ class _PopHomeSampleState extends State<PopHomeSample> {
               const SizedBox(height: PopSpace.sm),
               if (txns.isEmpty)
                 const PopHintCard(
-                  icon: Icon(Icons.lightbulb_rounded),
+                  icon: Icon(PopIcons.lightbulb),
                   message: 'Your spending shows up here. Add one with Type it, Say it or Scan it.',
                 )
               else
@@ -266,7 +266,7 @@ class _AddSheetState extends State<_AddSheet> {
     return PopSheet(
       title: 'Add a transaction',
       trailing: PopIconButton(
-        icon: Icons.close_rounded,
+        icon: PopIcons.close,
         label: 'Close',
         onTap: () => Navigator.of(context).pop(),
       ),

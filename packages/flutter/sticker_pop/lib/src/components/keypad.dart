@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 
@@ -103,7 +104,7 @@ class _Key extends StatelessWidget {
           boxShadow: popHardShadow(offset),
         ),
         child: back
-            ? const Icon(Icons.backspace_outlined, size: PopSize.iconTile, color: PopColors.ink)
+            ? const Icon(PopIcons.backspace, size: PopSize.iconTile, color: PopColors.ink)
             : PopText(label, spec: PopTextSpecs.keypadKey),
       ),
     );

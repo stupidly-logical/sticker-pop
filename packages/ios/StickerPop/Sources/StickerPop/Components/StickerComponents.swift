@@ -128,8 +128,7 @@ public struct PopIconButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: PopSize.iconNav * 0.8, weight: .bold))
+            PopSymbol(systemImage, size: PopSize.iconNav * 0.8)
                 .foregroundStyle(enabled ? PopColors.ink : PopColors.inkMuted)
                 .frame(width: PopSize.iconButton, height: PopSize.iconButton)
                 .background(Circle().fill(enabled ? fill : PopColors.paper))
@@ -180,7 +179,7 @@ public struct PopChip: View {
         let fg = enabled ? PopColors.ink : PopColors.inkMuted
         HStack(spacing: 6) {
             if let icon { PopIconView(icon, size: PopSize.iconChip, color: fg) }
-            else if let systemImage { Image(systemName: systemImage).font(.system(size: 13, weight: .bold)).foregroundStyle(fg) }
+            else if let systemImage { PopSymbol(systemImage, size: 13).foregroundStyle(fg) }
             // The label reserves the width of its bold (selected) form, so the
             // chip is the same size selected or not and neighbours never move.
             ZStack {
@@ -189,7 +188,7 @@ public struct PopChip: View {
             }
             if let onRemove {
                 Button(action: onRemove) {
-                    Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(fg).padding(4)
+                    PopSymbol("xmark", size: 12).foregroundStyle(fg).padding(4)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Remove \(label)")
@@ -316,7 +315,7 @@ public struct PopFormError: View {
     public init(_ message: String) { self.message = message }
     public var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: "exclamationmark.circle").font(.system(size: 13, weight: .bold))
+            PopSymbol("exclamationmark.circle", size: 13)
             PopText(message, PopTextSpecs.formError)
         }
         .foregroundStyle(PopColors.ink)
@@ -357,8 +356,7 @@ public struct CategoryDot: View {
         self.size = size
     }
     public var body: some View {
-        Image(systemName: systemImage)
-            .font(.system(size: size * 0.4, weight: .bold))
+        PopSymbol(systemImage, size: size * 0.4)
             .foregroundStyle(PopColors.ink)
             .frame(width: size, height: size)
             .background(Circle().fill(fill))
@@ -506,8 +504,7 @@ public struct PopNavBar: View {
         let on = i == selection
         return Button { selection = i } label: {
             VStack(spacing: 3) {
-                Image(systemName: items[i].systemImage)
-                    .font(.system(size: 17, weight: .bold))
+                PopSymbol(items[i].systemImage, size: 17)
                     .foregroundStyle(on ? PopColors.ink : PopColors.inkMuted)
                     .padding(.horizontal, 10).padding(.vertical, 2)
                     .background {
@@ -537,7 +534,7 @@ public struct PopAddButton: View {
     public var body: some View {
         Button(action: action) {
             PressableSticker(fill: PopColors.pink, radius: PopRadius.addButton) {
-                Image(systemName: "plus").font(.system(size: 22, weight: .heavy)).foregroundStyle(PopColors.ink)
+                PopSymbol("plus", size: 22).foregroundStyle(PopColors.ink)
                     .frame(width: PopSize.iconAdd, height: PopSize.iconAdd).padding(13)
             }
         }
@@ -565,7 +562,7 @@ public struct PopQuickAddRow: View {
     private func tile(_ label: String, _ icon: String, _ fill: Color, _ tilt: CGFloat, _ action: @escaping () -> Void) -> some View {
         StickerCard(fill: fill, tilt: tilt, padding: PopSpace.md, action: action) {
             VStack(spacing: PopSpace.xs) {
-                Image(systemName: icon).font(.system(size: 21, weight: .bold)).foregroundStyle(PopColors.ink)
+                PopSymbol(icon, size: 21).foregroundStyle(PopColors.ink)
                 PopText(label, PopTextSpecs.tileLabel).lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity)

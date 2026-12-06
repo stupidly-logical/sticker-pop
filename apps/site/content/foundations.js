@@ -154,6 +154,6 @@ export const foundationPages = [
         ${popPickerSet.map((n) => `<figure class="icon-cell"><span class="sp-icon" aria-hidden="true">${popIconSymbol(n)}</span><figcaption><strong>${esc(popIconLabel(n))}</strong><code>${n}</code></figcaption></figure>`).join('')}
       </div>
       <h2>The library's own icons</h2>
-      <p>Components draw their icons (close, chevrons, check, add and the rest) from the same set, so an app that uses Material Symbols Rounded for its own icons matches them. Unfilled versions exist only where a component needs them: the bottom navigation's unselected tabs.</p>`,
+      <p><code>PopIcons</code> also holds the icons components use (close, chevrons, check, add and the rest), plus unfilled versions for the bottom navigation's unselected tabs. Components on every platform draw their own icons from this set, so an app that uses Material Symbols Rounded matches them.</p>`,
   },
 ];

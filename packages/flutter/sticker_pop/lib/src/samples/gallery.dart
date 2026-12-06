@@ -37,9 +37,9 @@ class _PopGalleryState extends State<PopGallery> {
   DateTime _date = DateTime(2026, 11, 21);
 
   static const List<PopSelectOption<String>> _accounts = <PopSelectOption<String>>[
-    PopSelectOption(value: 'hdfc', label: 'HDFC', icon: Icons.account_balance_rounded, caption: 'Savings ·· 4821'),
-    PopSelectOption(value: 'icici', label: 'ICICI', icon: Icons.credit_card_rounded, caption: 'Credit card ·· 4411'),
-    PopSelectOption(value: 'cash', label: 'Cash', icon: Icons.payments_rounded),
+    PopSelectOption(value: 'hdfc', label: 'HDFC', icon: PopIcons.accountBalance, caption: 'Savings ·· 4821'),
+    PopSelectOption(value: 'icici', label: 'ICICI', icon: PopIcons.creditCard, caption: 'Credit card ·· 4411'),
+    PopSelectOption(value: 'cash', label: 'Cash', icon: PopIcons.payments),
   ];
   final TextEditingController _amount = TextEditingController(text: '1250.50');
 
@@ -71,7 +71,7 @@ class _PopGalleryState extends State<PopGallery> {
                     ),
                   ),
                   PopIconButton(
-                    icon: Icons.home_rounded,
+                    icon: PopIcons.home,
                     label: 'Open the Home sample',
                     color: PopColors.yellow,
                     onTap: () => Navigator.of(context).push(
@@ -194,7 +194,7 @@ class _PopGalleryState extends State<PopGallery> {
                   ),
                   const SizedBox(height: PopSpace.cardGap),
                   const PopHintCard(
-                    icon: Icon(Icons.lightbulb_rounded),
+                    icon: Icon(PopIcons.lightbulb),
                     message: 'Goals you add show up here. Tap Add goal to start one.',
                   ),
                 ],
@@ -230,25 +230,25 @@ class _PopGalleryState extends State<PopGallery> {
                     runSpacing: PopSpace.md,
                     children: <Widget>[
                       PopIconButton(
-                        icon: Icons.arrow_back_rounded,
+                        icon: PopIcons.arrowBack,
                         label: 'Back',
                         onTap: () {},
                       ),
                       PopIconButton(
-                        icon: Icons.mic_rounded,
+                        icon: PopIcons.mic,
                         label: 'Voice',
                         color: PopColors.pink,
                         onTap: () {},
                       ),
                       PopIconButton(
-                        icon: Icons.tune_rounded,
+                        icon: PopIcons.tune,
                         label: 'Filters on',
                         selected: true,
                         color: PopColors.yellow,
                         onTap: () {},
                       ),
                       const PopIconButton(
-                        icon: Icons.close_rounded,
+                        icon: PopIcons.close,
                         label: 'Close',
                         onTap: null,
                       ),
@@ -273,7 +273,7 @@ class _PopGalleryState extends State<PopGallery> {
                         ),
                       PopChip(
                         label: 'Mint',
-                        icon: Icons.eco_rounded,
+                        icon: PopIcons.eco,
                         selected: true,
                         color: PopColors.mint,
                         onTap: () {},
@@ -495,18 +495,18 @@ class _PopGalleryState extends State<PopGallery> {
                       const Expanded(child: PopText('Chai Point', spec: PopTextSpecs.rowTitle)),
                       PopMenu(
                         items: <PopMenuEntry>[
-                          PopMenuItem(label: 'Edit', icon: Icons.edit_rounded, onTap: () => showPopSnack(context, 'Edit opens here')),
-                          PopMenuItem(label: 'Duplicate', icon: Icons.content_copy_rounded, onTap: () => showPopSnack(context, 'Duplicated')),
+                          PopMenuItem(label: 'Edit', icon: PopIcons.edit, onTap: () => showPopSnack(context, 'Edit opens here')),
+                          PopMenuItem(label: 'Duplicate', icon: PopIcons.contentCopy, onTap: () => showPopSnack(context, 'Duplicated')),
                           const PopMenuDivider(),
                           PopMenuItem(
                             label: 'Delete',
-                            icon: Icons.delete_rounded,
+                            icon: PopIcons.delete,
                             destructive: true,
                             onTap: () => showPopSnack(context, 'Deleted', actionLabel: 'Undo', onAction: () {}),
                           ),
                         ],
                         builder: (context, toggle, open) => PopIconButton(
-                          icon: Icons.more_horiz_rounded,
+                          icon: PopIcons.moreHoriz,
                           label: 'More for Chai Point',
                           onTap: toggle,
                         ),
@@ -619,10 +619,10 @@ class _PopGalleryState extends State<PopGallery> {
                 children: <Widget>[
                   StickerList(
                     children: <Widget>[
-                      PopSettingsRow(title: 'Language', icon: Icons.translate_rounded, value: 'English', onTap: () {}),
-                      PopSettingsRow(title: 'Daily reminder', subtitle: 'At 9 pm', icon: Icons.notifications_rounded, switchValue: _reminder, onSwitch: (v) => setState(() => _reminder = v)),
-                      PopSettingsRow(title: 'Export data', icon: Icons.ios_share_rounded, onTap: () {}),
-                      const PopSettingsRow(title: 'Version', icon: Icons.info_outline_rounded, value: '0.1.0'),
+                      PopSettingsRow(title: 'Language', icon: PopIcons.translate, value: 'English', onTap: () {}),
+                      PopSettingsRow(title: 'Daily reminder', subtitle: 'At 9 pm', icon: PopIcons.notifications, switchValue: _reminder, onSwitch: (v) => setState(() => _reminder = v)),
+                      PopSettingsRow(title: 'Export data', icon: PopIcons.iosShare, onTap: () {}),
+                      const PopSettingsRow(title: 'Version', icon: PopIcons.info, value: '0.1.0'),
                     ],
                   ),
                 ],
@@ -633,7 +633,7 @@ class _PopGalleryState extends State<PopGallery> {
                 children: <Widget>[
                   StickerCard(
                     child: PopEmptyState(
-                      icon: Icons.receipt_long_rounded,
+                      icon: PopIcons.receiptLong,
                       title: 'No transactions yet',
                       message: 'Add your first one with Type it, Say it or Scan it.',
                       actionLabel: 'Add a transaction',
@@ -643,7 +643,7 @@ class _PopGalleryState extends State<PopGallery> {
                   const SizedBox(height: PopSpace.lg),
                   StickerCard(
                     child: PopEmptyState(
-                      icon: Icons.cloud_off_rounded,
+                      icon: PopIcons.cloudOff,
                       title: "Couldn't load prices",
                       message: 'Check your connection and try again. Your own data is safe on this phone.',
                       color: PopColors.orange,
@@ -716,8 +716,8 @@ class _PopGalleryState extends State<PopGallery> {
                     title: 'Insights',
                     scrolled: false,
                     actions: <Widget>[
-                      PopIconButton(icon: Icons.calendar_month_rounded, label: 'Pick month', onTap: () {}),
-                      PopIconButton(icon: Icons.settings_rounded, label: 'Settings', onTap: () {}),
+                      PopIconButton(icon: PopIcons.calendarMonth, label: 'Pick month', onTap: () {}),
+                      PopIconButton(icon: PopIcons.settings, label: 'Settings', onTap: () {}),
                     ],
                   )),
                   const SizedBox(height: PopSpace.md),
@@ -725,7 +725,7 @@ class _PopGalleryState extends State<PopGallery> {
                     title: 'Food budget',
                     scrolled: false,
                     onBack: () {},
-                    actions: <Widget>[PopIconButton(icon: Icons.edit_rounded, label: 'Edit', onTap: () {})],
+                    actions: <Widget>[PopIconButton(icon: PopIcons.edit, label: 'Edit', onTap: () {})],
                   )),
                   const SizedBox(height: PopSpace.md),
                   _Frame(child: PopTopBar(title: 'Scrolled under', scrolled: true, onBack: () {})),
@@ -774,12 +774,12 @@ class _PopGalleryState extends State<PopGallery> {
                     runSpacing: PopSpace.md,
                     children: <Widget>[
                       for (final (icon, color) in const <(IconData, Color)>[
-                        (Icons.local_cafe_rounded, PopColors.orange),
-                        (Icons.shopping_cart_rounded, PopColors.mint),
-                        (Icons.directions_car_rounded, PopColors.blue),
-                        (Icons.bolt_rounded, PopColors.lilac),
-                        (Icons.shopping_bag_rounded, PopColors.pink),
-                        (Icons.more_horiz_rounded, PopColors.white),
+                        (PopIcons.localCafe, PopColors.orange),
+                        (PopIcons.shoppingCart, PopColors.mint),
+                        (PopIcons.directionsCar, PopColors.blue),
+                        (PopIcons.bolt, PopColors.lilac),
+                        (PopIcons.shoppingBag, PopColors.pink),
+                        (PopIcons.moreHoriz, PopColors.white),
                       ])
                         CategoryDot(icon: icon, color: color),
                     ],
@@ -794,7 +794,7 @@ class _PopGalleryState extends State<PopGallery> {
                     children: <Widget>[
                       StickerListRow(
                         leading: const CategoryDot(
-                          icon: Icons.local_cafe_rounded,
+                          icon: PopIcons.localCafe,
                           color: PopColors.orange,
                         ),
                         title: 'Chai Point',
@@ -805,7 +805,7 @@ class _PopGalleryState extends State<PopGallery> {
                       ),
                       StickerListRow(
                         leading: const CategoryDot(
-                          icon: Icons.work_rounded,
+                          icon: PopIcons.work,
                           color: PopColors.mint,
                         ),
                         title: 'Salary',
@@ -827,7 +827,7 @@ class _PopGalleryState extends State<PopGallery> {
                     SizedBox(width: PopSpace.sm),
                     PopTooltip(
                       message: 'Includes UPI, card and cash payments. Transfers between your accounts are left out.',
-                      child: SizedBox.square(dimension: PopSize.tapTarget, child: Icon(Icons.info_outline_rounded, size: PopSize.iconNav, color: PopColors.ink)),
+                      child: SizedBox.square(dimension: PopSize.tapTarget, child: Icon(PopIcons.info, size: PopSize.iconNav, color: PopColors.ink)),
                     ),
                   ]),
                 ],
@@ -1024,17 +1024,17 @@ class _PopGalleryState extends State<PopGallery> {
                         key: _addKey,
                         child: PopNavBar(
                           items: const <PopNavItem>[
-                            PopNavItem(icon: Icons.home_rounded, label: 'Home'),
+                            PopNavItem(icon: PopIcons.home, label: 'Home'),
                             PopNavItem(
-                              icon: Icons.receipt_long_rounded,
+                              icon: PopIcons.receiptLong,
                               label: 'Activity',
                             ),
                             PopNavItem(
-                              icon: Icons.insights_rounded,
+                              icon: PopIcons.insights,
                               label: 'Insights',
                             ),
                             PopNavItem(
-                              icon: Icons.savings_rounded,
+                              icon: PopIcons.savings,
                               label: 'Wealth',
                             ),
                           ],

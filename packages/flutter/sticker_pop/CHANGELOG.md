@@ -2,17 +2,28 @@
 
 All four libraries share one version.
 
-## Unreleased
+## 0.2.0 (2026-12-06)
 
-- Icons are Material Symbols Rounded on all four platforms, as the spec says, generated
-  from one list (`icons/sticker-pop.icons.json`, `tools/build_icons.py`). New
-  `PopIcons` with a 49-icon picker set (`pickerSet`, `byName`, `labelOf`) whose names
-  say what each icon shows, including church, mosque, synagogue and Buddhist and Hindu
-  temples. The docs site has an Icons page.
-- Choice tiles on all four platforms: `PopIconPicker` and `PopColorPicker` (built on
-  `PopChoiceTiles`) for picking one icon or colour, like in a category editor.
-- Chip group on all four platforms: `PopChipGroup` folds to two rows (eight chips at
-  most) with "More (N)" and "Fewer", keeping the picked chip visible.
+- **Icons:** `PopIcons` on all four platforms: Material Symbols Rounded (filled,
+  weight 500), the same picture everywhere, generated from one list
+  (`icons/sticker-pop.icons.json`, `tools/build_icons.py`). Flutter bundles a small
+  icon font, Compose and SwiftUI get vector icons (`PopIconView` on SwiftUI), and the
+  web keeps the Material Symbols font. The docs site has an Icons page.
+- **Picker set:** 49 icons for icon pickers (`PopIcons.pickerSet`, `byName`,
+  `labelOf`), each named by what it shows (`coffee_cup`, `paw`) with the words a
+  screen reader says. It includes a church, mosque, synagogue and Buddhist and Hindu
+  temples. Apps store the name and keep their own mapping to it.
+- **Choice tiles:** `PopIconPicker` and `PopColorPicker`, built on `PopChoiceTiles`,
+  for picking one icon or colour, like in a category editor. The picked icon tile
+  takes the chosen colour; the picked colour shows a tick.
+- **Chip group:** `PopChipGroup` folds to two rows (eight chips at most) with
+  "More (N)" and "Fewer", keeps the picked chip visible and never reorders.
+- SwiftUI: `PopChip` takes an `icon: PopIcon` as well as `systemImage`.
+- Components on Flutter, Compose and SwiftUI now draw their own icons (close,
+  chevrons, check…) from `PopIcons`, so they match the web and each other. Compose
+  no longer depends on `material-icons-extended`. SwiftUI `systemImage:`
+  parameters still take SF Symbol names; the names the library uses are drawn with
+  their Material Symbols equivalent (`PopSymbol`), any other name as the SF Symbol.
 
 ## 0.1.2 (2026-12-02)
 

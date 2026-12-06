@@ -3,9 +3,6 @@ package dev.stickerpop.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,6 +13,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopTextSpecs
 import kotlin.math.roundToInt
 
@@ -37,8 +35,8 @@ fun PopStepper(value: Int, onValueChange: ((Int) -> Unit)?, label: String, modif
         },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PopIconButton(Icons.Rounded.Remove, "Less", onClick = { onValueChange?.invoke(value - step) }, enabled = canDown)
+        PopIconButton(PopIcons.Remove, "Less", onClick = { onValueChange?.invoke(value - step) }, enabled = canDown)
         Box(Modifier.widthIn(min = 48.dp), contentAlignment = Alignment.Center) { PopText("$value", PopTextSpecs.sectionHeading) }
-        PopIconButton(Icons.Rounded.Add, "More", onClick = { onValueChange?.invoke(value + step) }, enabled = canUp)
+        PopIconButton(PopIcons.Add, "More", onClick = { onValueChange?.invoke(value + step) }, enabled = canUp)
     }
 }

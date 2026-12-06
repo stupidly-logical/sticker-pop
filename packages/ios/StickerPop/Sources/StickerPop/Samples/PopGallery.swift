@@ -426,7 +426,7 @@ public struct PopGallery: View {
                     HStack(spacing: 0) {
                         PopText("Spent this month", PopTextSpecs.rowTitle)
                         PopTooltip("Includes UPI, card and cash payments. Transfers between your accounts are left out.") {
-                            Image(systemName: "info.circle").font(.system(size: 18, weight: .bold)).frame(width: 48, height: 48)
+                            PopSymbol("info.circle", size: 18).frame(width: 48, height: 48)
                         }
                     }
                 }

@@ -30,9 +30,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.sticker
 import dev.stickerpop.tokens.PopBorder
 import dev.stickerpop.tokens.PopColors
@@ -127,7 +125,7 @@ fun <T> PopSelect(
                 if (selected == null) PopText(hint, PopTextSpecs.inputHint, maxLines = 1)
                 else PopText(selected.label, PopTextSpecs.input, color = tint, maxLines = 1)
             }
-            PopIcon(Icons.Rounded.ExpandMore, PopSize.iconNav, tint = tint)
+            PopIcon(PopIcons.ExpandMore, PopSize.iconNav, tint = tint)
         }
         if (error != null) PopFormError(error)
     }
@@ -181,7 +179,7 @@ fun PopOptionRow(label: String, onClick: () -> Unit, modifier: Modifier = Modifi
             PopText(label, if (selected) PopTextSpecs.rowTitle else PopTextSpecs.input)
             if (caption != null) PopText(caption, PopTextSpecs.caption)
         }
-        if (selected) PopIcon(Icons.Rounded.Check, PopSize.iconNav)
+        if (selected) PopIcon(PopIcons.Check, PopSize.iconNav)
     }
 }
 

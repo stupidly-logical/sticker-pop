@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 
@@ -112,7 +113,7 @@ class PopChip extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.all(PopSpace.xs),
                       child: Icon(
-                        Icons.close_rounded,
+                        PopIcons.close,
                         size: PopSize.iconChip,
                         color: fg,
                       ),

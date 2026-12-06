@@ -29,7 +29,7 @@ public struct PopExpandable<Content: View>: View {
                             if let subtitle { PopText(subtitle, PopTextSpecs.caption) }
                         }
                         Spacer(minLength: PopSpace.sm)
-                        Image(systemName: "chevron.down").font(.system(size: 15, weight: .bold)).foregroundStyle(PopColors.ink)
+                        PopSymbol("chevron.down", size: 15).foregroundStyle(PopColors.ink)
                             .rotationEffect(.degrees(open ? 180 : 0))
                     }
                     .padding(.leading, PopSpace.lg)

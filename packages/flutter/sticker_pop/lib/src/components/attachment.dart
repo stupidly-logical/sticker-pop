@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 
@@ -16,7 +17,7 @@ class PopAttachmentTile extends StatelessWidget {
     required this.onPick,
     this.label = 'Add a receipt',
     this.caption = 'Photo or PDF',
-    this.icon = Icons.add_a_photo_rounded,
+    this.icon = PopIcons.addAPhoto,
     this.fileName,
     this.fileSize,
     this.preview,
@@ -79,7 +80,7 @@ class PopAttachmentTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(PopRadius.badge),
             child: SizedBox.square(
               dimension: 48,
-              child: preview ?? const ColoredBox(color: PopColors.paper, child: Icon(Icons.description_rounded, size: PopSize.iconTile, color: PopColors.ink)),
+              child: preview ?? const ColoredBox(color: PopColors.paper, child: Icon(PopIcons.description, size: PopSize.iconTile, color: PopColors.ink)),
             ),
           ),
           const SizedBox(width: PopSpace.md),
@@ -101,7 +102,7 @@ class PopAttachmentTile extends StatelessWidget {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onRemove,
-                child: const SizedBox.square(dimension: 44, child: Icon(Icons.close_rounded, size: 20, color: PopColors.ink)),
+                child: const SizedBox.square(dimension: 44, child: Icon(PopIcons.close, size: 20, color: PopColors.ink)),
               ),
             ),
         ],

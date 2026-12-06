@@ -9,7 +9,7 @@ plugins {
 // Maven Central coordinates: io.github.stupidly-logical:stickerpop (the
 // namespace is proven by the GitHub account). The Kotlin package stays dev.stickerpop.
 group = "io.github.stupidly-logical"
-version = "0.1.2"
+version = "0.2.0"
 
 android {
     namespace = "dev.stickerpop"
@@ -34,7 +34,6 @@ dependencies {
     implementation(composeBom)
     api("androidx.compose.ui:ui")
     api("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material:material-icons-extended")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
@@ -44,7 +43,7 @@ dependencies {
 // Published to Maven Central by the release workflow (see the README's
 // "First release on the registries"). For a local try-out:
 // ./gradlew :stickerpop:publishToMavenLocal, then depend on
-// "io.github.stupidly-logical:stickerpop:0.1.2" with mavenLocal() in your repositories.
+// "io.github.stupidly-logical:stickerpop:0.2.0" with mavenLocal() in your repositories.
 mavenPublishing {
     configure(
         com.vanniktech.maven.publish.AndroidSingleVariantLibrary(

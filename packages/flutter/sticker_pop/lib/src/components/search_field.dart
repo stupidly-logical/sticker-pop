@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/sticker_surface.dart';
+import '../icons/pop_icons.g.dart';
 import '../theme/pop_text.dart';
 import '../tokens/pop_tokens.g.dart';
 import 'buttons.dart';
@@ -75,7 +76,7 @@ class _PopSearchFieldState extends State<PopSearchField> {
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.search_rounded, size: PopSize.iconNav, color: PopColors.ink),
+          const Icon(PopIcons.search, size: PopSize.iconNav, color: PopColors.ink),
           const SizedBox(width: PopSpace.sm),
           Expanded(
             child: TextField(
@@ -100,7 +101,7 @@ class _PopSearchFieldState extends State<PopSearchField> {
                 onTap: _clear,
                 child: const SizedBox.square(
                   dimension: 40,
-                  child: Icon(Icons.cancel_rounded, size: 20, color: PopColors.ink),
+                  child: Icon(PopIcons.cancel, size: 20, color: PopColors.ink),
                 ),
               ),
             )

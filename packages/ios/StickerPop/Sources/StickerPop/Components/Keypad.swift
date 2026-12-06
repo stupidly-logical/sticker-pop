@@ -42,7 +42,7 @@ public struct PopKeypad: View {
                             Button { onKey(k) } label: {
                                 Group {
                                     if k == "⌫" {
-                                        Image(systemName: "delete.left").font(.system(size: 22, weight: .bold)).foregroundStyle(PopColors.ink)
+                                        PopSymbol("delete.left", size: 22).foregroundStyle(PopColors.ink)
                                     } else {
                                         PopText(k, PopTextSpecs.keypadKey)
                                     }

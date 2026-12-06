@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +18,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
+import dev.stickerpop.icons.PopIcons
 import dev.stickerpop.tokens.PopColors
 import dev.stickerpop.tokens.PopRadius
 import dev.stickerpop.tokens.PopShadow
@@ -68,7 +67,7 @@ fun PopKeypad(onKey: (String) -> Unit, modifier: Modifier = Modifier, decimal: B
                                 onClick = { haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); onKey(k) },
                             ) {
                                 Box(Modifier.fillMaxWidth().height(PopSize.keypadKey), contentAlignment = Alignment.Center) {
-                                    if (k == "⌫") PopIcon(Icons.AutoMirrored.Rounded.Backspace, PopSize.iconTile, tint = PopColors.ink)
+                                    if (k == "⌫") PopIcon(PopIcons.Backspace, PopSize.iconTile, tint = PopColors.ink)
                                     else PopText(k, PopTextSpecs.keypadKey)
                                 }
                             }
